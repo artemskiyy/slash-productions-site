@@ -39,10 +39,16 @@ nav ul a:hover{opacity:1}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .hero-media{position:absolute;inset:0;background:#000}
-.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 7s linear}
+.hero-media img.on{opacity:.85;transform:scale(1.1)}
+.hero-cap{position:absolute;z-index:3;right:var(--pad);bottom:clamp(40px,8vh,90px);display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:13px;letter-spacing:.04em;cursor:pointer;transition:.25s}
+.hero-cap:hover{border-color:var(--accent);background:rgba(255,59,31,.25)}
+.hero-cap .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero-cap .hc-play{color:#bbb;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:4px}
+@media(max-width:760px){.hero-cap{right:auto;left:var(--pad);top:76px;bottom:auto}}
 .hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,.55) 65%,rgba(10,10,10,.97) 100%)}
 @keyframes drift{to{transform:scale(1.12) translateX(-2%)}}
-.hero-inner{position:relative;padding:0 var(--pad) clamp(40px,8vh,90px)}
+.hero-inner{position:relative;z-index:2;padding:0 var(--pad) clamp(40px,8vh,90px)}
 .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
 .kicker span{color:var(--accent)}
 h1{font-weight:500;font-size:clamp(44px,8.2vw,138px);line-height:.95;letter-spacing:-.035em;max-width:14ch}
@@ -157,7 +163,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-media img{animation:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-media img{transition:opacity .6s}.hero-media img.on{transform:scale(1.04)}}
 </style>
 </head>
 <body>
@@ -174,7 +180,8 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-media"><img id="heroImg" alt="" style="opacity:0;transition:opacity 1.2s" onload="this.style.opacity=.85"></div>
+  <div class="hero-media" id="heroMedia"></div>
+  <button class="hero-cap" id="heroCap" type="button"><span class="dot"></span><span id="heroCapT"></span><span class="hc-play">▶ Play</span></button>
   <div class="hero-inner">
     <div class="kicker"><span>●</span>&nbsp; SLASH — AI Film Production · Tokyo</div>
     <h1>AI filmmaking, built on <em>real</em> film craft.</h1>
@@ -369,7 +376,16 @@ document.querySelectorAll('.tile').forEach(async el => {
   img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
   img.src = u || `https://vumbnail.com/${el.dataset.vid}.jpg`;
 });
-thumb(1247955620, 1920).then(u => { document.getElementById('heroImg').src = u || 'https://vumbnail.com/1247955620.jpg'; });
+// hero slideshow
+const HERO = [[1247955620,'Useless — short film'],[1234933717,'Bavaria — commercial'],[832490248,'Chivas Regal — commercial'],[1216322891,'Amazon Flex 2026 — TVCM']];
+const hm = document.getElementById('heroMedia'), hc = document.getElementById('heroCap'), hct = document.getElementById('heroCapT');
+const himgs = HERO.map(([id], i) => { const im = document.createElement('img'); im.alt=''; hm.appendChild(im);
+  thumb(id, 1920).then(u => { im.src = u || `https://vumbnail.com/${id}.jpg`; }); return im; });
+let hi = 0;
+function showHero(i){ hi = i; himgs.forEach((im,k)=>im.classList.toggle('on', k===i)); hct.textContent = HERO[i][1]; hc.dataset.vid = HERO[i][0]; hc.dataset.title = HERO[i][1]; }
+himgs[0].addEventListener('load', () => showHero(0), {once:true});
+hct.textContent = HERO[0][1]; hc.dataset.vid = HERO[0][0]; hc.dataset.title = HERO[0][1];
+setInterval(() => { if(!document.hidden && !lb.classList.contains('open')) showHero((hi+1) % HERO.length); }, 5500);
 
 // filters
 document.getElementById('filters').addEventListener('click', e => {
