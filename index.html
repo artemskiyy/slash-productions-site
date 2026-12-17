@@ -174,7 +174,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-media"><img id="heroImg" alt="" src=""></div>
+  <div class="hero-media"><img id="heroImg" alt="" style="opacity:0;transition:opacity 1.2s" onload="this.style.opacity=.55"></div>
   <div class="hero-inner">
     <div class="kicker"><span>●</span>&nbsp; SLASH — AI Film Production · Tokyo</div>
     <h1>AI filmmaking, built on <em>real</em> film craft.</h1>
@@ -347,7 +347,7 @@ function tile(w){
   const d = document.createElement('div');
   d.className = 'tile reveal ' + (size||'');
   d.dataset.vid = id; d.dataset.title = t; d.dataset.cat = cat; d.dataset.ai = ai ? '1':'0';
-  d.innerHTML = `<img alt="${t}" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  d.innerHTML = `<img alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
     <div class="play"></div>
     <div class="meta"><div><div class="t">${t}</div><div class="c">${c}</div></div>${ai?'<span class="tag ai">AI</span>':''}</div>`;
   return d;
@@ -366,9 +366,11 @@ async function thumb(id, width=1280){
 document.querySelectorAll('.tile').forEach(async el => {
   const big = el.classList.contains('f-xl') || el.classList.contains('f-l');
   const u = await thumb(el.dataset.vid, big ? 1920 : 960);
-  if(u){ el.querySelector('img').src = u; }
+  const img = el.querySelector('img');
+  img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
+  img.src = u || `https://vumbnail.com/${el.dataset.vid}.jpg`;
 });
-thumb(1247955620, 1920).then(u => { if(u) document.getElementById('heroImg').src = u; });
+thumb(1247955620, 1920).then(u => { document.getElementById('heroImg').src = u || 'https://vumbnail.com/1247955620.jpg'; });
 
 // filters
 document.getElementById('filters').addEventListener('click', e => {
