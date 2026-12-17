@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLASH — AI Film Production, Tokyo</title>
+<meta name="description" content="SLASH is a Tokyo-based AI film production company with deep roots in classical film production and feature-film VFX. Commercials, films and hybrid live-action + AI productions.">
+<meta property="og:title" content="SLASH — AI Film Production, Tokyo">
+<meta property="og:description" content="AI film production built on real filmmaking. Commercials, films and hybrid live-action + AI productions, led by director and VFX supervisor Artem Skiy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slash.productions/">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M40 8 L24 56' stroke='%23ff3b1f' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#111; --line:#232323; --fg:#ededed; --mute:#8a8a8a; --accent:#ff3b1f;
+  --sans:"Inter Tight",system-ui,-apple-system,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference}
+.logo{font-weight:800;letter-spacing:.02em;font-size:20px;display:flex;align-items:center;gap:2px}
+.logo b{color:var(--accent);font-weight:800;transform:skewX(-8deg);display:inline-block;margin:0 1px}
+nav ul{display:flex;gap:28px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+nav ul a{opacity:.85}
+nav ul a:hover{opacity:1}
+@media(max-width:760px){nav ul{gap:16px;font-size:11px}nav ul li.hide-m{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-media{position:absolute;inset:0;background:#000}
+.hero-media img{width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.2) 0%,rgba(10,10,10,.1) 40%,rgba(10,10,10,.95) 100%)}
+@keyframes drift{to{transform:scale(1.12) translateX(-2%)}}
+.hero-inner{position:relative;padding:0 var(--pad) clamp(40px,8vh,90px)}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.kicker span{color:var(--accent)}
+h1{font-weight:500;font-size:clamp(44px,8.2vw,138px);line-height:.95;letter-spacing:-.035em;max-width:14ch}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero-sub{margin-top:28px;max-width:58ch;color:#cfcfcf;font-size:clamp(16px,1.35vw,19px)}
+.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #fff;border-radius:999px;font-size:14px;letter-spacing:.04em;transition:.25s;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.solid{background:#fff;color:#000}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn .tri{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* sections */
+section{padding:clamp(80px,12vh,150px) 0;border-top:1px solid var(--line)}
+.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;gap:14px;align-items:center;margin-bottom:40px}
+.label:before{content:"";width:28px;height:1px;background:var(--accent)}
+h2{font-weight:500;font-size:clamp(34px,5vw,76px);line-height:1;letter-spacing:-.03em;max-width:18ch}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+.lead{font-size:clamp(17px,1.5vw,21px);color:#cfcfcf;max-width:62ch;margin-top:26px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:64px;border:1px solid var(--line)}
+.pillar{background:var(--bg);padding:36px 30px 40px}
+.pillar .n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--accent);line-height:1}
+.pillar h3{font-weight:500;font-size:22px;margin:22px 0 12px;letter-spacing:-.01em}
+.pillar p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* work grid */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);color:var(--mute);padding:9px 16px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{border-color:#fff;color:#fff}
+.featured{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:48px}
+.tile{position:relative;cursor:pointer;overflow:hidden;background:#151515;aspect-ratio:16/9}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.92}
+.tile:hover img{transform:scale(1.045);opacity:1}
+.tile .meta{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tile .t{font-weight:500;font-size:clamp(15px,1.3vw,19px);line-height:1.2}
+.tile .c{font-size:12px;color:#bbb;letter-spacing:.06em;margin-top:4px}
+.tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
+.tag.ai{border-color:var(--accent);color:#fff;background:var(--accent)}
+.tile .play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.3s;backdrop-filter:blur(6px)}
+.tile .play:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.tile:hover .play{opacity:1;transform:none}
+.f-xl{grid-column:span 12;aspect-ratio:21/9}
+.f-l{grid-column:span 7}
+.f-m{grid-column:span 5}
+.f-h{grid-column:span 6}
+.f-s{grid-column:span 4}
+@media(max-width:900px){.featured>*{grid-column:span 12!important;aspect-ratio:16/9!important}}
+.archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+.archive .tile .meta{padding:14px 16px}
+.archive .tile .t{font-size:15px}
+.more{margin-top:40px;text-align:center}
+
+/* AI note */
+.note{margin-top:28px;font-size:13px;color:var(--mute)}
+.note b{color:var(--accent);font-weight:500}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;margin-top:64px}
+.cap{border-top:1px solid var(--line);padding:28px 0 30px;display:grid;grid-template-columns:56px 1fr;gap:10px}
+.cap .n{color:var(--accent);font-size:13px;letter-spacing:.1em;padding-top:5px}
+.cap h3{font-weight:500;font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.cap p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.caps{grid-template-columns:1fr}}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.model{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;gap:14px;background:var(--bg2)}
+.model.rec{border-color:var(--accent)}
+.model .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.model.rec .k{color:var(--accent)}
+.model h3{font-weight:500;font-size:26px;letter-spacing:-.02em}
+.model p{color:#bdbdbd;font-size:15px}
+.model ul{list-style:none;margin-top:6px;display:grid;gap:8px;font-size:14.5px;color:var(--mute)}
+.model li:before{content:"— ";color:var(--accent)}
+@media(max-width:900px){.models{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+.about .bio p{font-size:clamp(17px,1.35vw,20px);color:#d0d0d0;margin-bottom:22px}
+.about .bio p:first-child{font-size:clamp(22px,2vw,30px);color:#fff;line-height:1.3;letter-spacing:-.01em}
+.facts{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.fact{background:var(--bg);padding:22px}
+.fact .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.fact .v{margin-top:8px;font-size:16px}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:40px}}
+
+/* clients */
+.clients{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:56px;font-size:clamp(20px,2.4vw,36px);font-weight:500;letter-spacing:-.02em;color:#6f6f6f}
+.clients span{transition:color .2s}
+.clients span:hover{color:#fff}
+
+/* contact */
+.contact{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.contact h2{max-width:none;font-size:clamp(46px,9vw,150px);line-height:.92}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;border-top:1px solid var(--line);padding-top:30px}
+.contact-grid .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.contact-grid a,.contact-grid div.v{font-size:clamp(17px,1.6vw,22px)}
+.contact-grid a:hover{color:var(--accent)}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:var(--pad)}
+.lb.open{display:flex}
+.lb .frame{width:min(1400px,100%);aspect-ratio:16/9;max-height:84vh;background:#000}
+.lb iframe{width:100%;height:100%;border:0}
+.lb .x{position:absolute;top:18px;right:var(--pad);font-size:13px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;background:none;border:0;color:#fff;font-family:inherit}
+.lb .cap-t{position:absolute;bottom:22px;left:var(--pad);font-size:14px;color:#bbb}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-media img{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo" aria-label="SLASH home">SLASH<b>/</b></a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li class="hide-m"><a href="#studio">Studio</a></li>
+    <li class="hide-m"><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-media"><img id="heroImg" alt="" src=""></div>
+  <div class="hero-inner">
+    <div class="kicker"><span>●</span>&nbsp; SLASH — AI Film Production · Tokyo</div>
+    <h1>AI filmmaking, built on <em>real</em> film craft.</h1>
+    <p class="hero-sub">SLASH makes commercials and films with AI. We are led by a director with a background in feature-film VFX and years of live-action production for global brands. We bring a film set's discipline to AI, so every shot is consistent, controlled and finished to broadcast and cinema standard.</p>
+    <div class="cta">
+      <button class="btn solid" data-vid="1213059557" data-title="SLASH — Showreel 2026"><span class="tri"></span> Watch the reel</button>
+      <a class="btn" href="#contact">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="label reveal">The studio</div>
+    <h2 class="reveal">Film production, VFX and AI. <em>One team, one pipeline.</em></h2>
+    <p class="lead reveal">Most AI studios start from prompts. We start from the shot. SLASH plans, shoots and finishes like a traditional production company, then uses AI where it gives you scale, speed and images you couldn't afford otherwise. The result looks like cinema, not like a demo.</p>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="n">01</div><h3>AI production, first</h3><p>AI-native commercials, short films and hybrid features. We build look development, characters and worlds, then hold them consistent from the first frame to the last. That consistency is the hardest problem in AI filmmaking.</p></div>
+      <div class="pillar"><div class="n">02</div><h3>Feature-film VFX roots</h3><p>Our foundation is feature-film VFX: compositing, CG and finishing. Every AI shot goes through a real post pipeline in Nuke and the grade, and is delivered as a clean 4K master.</p></div>
+      <div class="pillar"><div class="n">03</div><h3>Classic production, too</h3><p>A full live-action commercial production in Tokyo, with directing, crew, shooting and post. We work with Amazon, Suzuki, Range Rover, G-SHOCK, Chivas and many more. When the job calls for a camera, we bring one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <div class="label reveal">Selected work</div>
+        <h2 class="reveal">AI films &amp; <em>commercials</em></h2>
+      </div>
+      <div class="filters reveal" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="ai">AI</button>
+        <button data-f="commercial">Commercials</button>
+        <button data-f="film">Films &amp; music</button>
+      </div>
+    </div>
+    <div class="featured" id="featured"></div>
+    <div class="archive" id="archive"></div>
+    <div class="more"><a class="btn" href="https://vimeo.com/superartem" target="_blank" rel="noopener">Full archive on Vimeo ↗</a></div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="label reveal">Capabilities</div>
+    <h2 class="reveal">From first look to <em>final master.</em></h2>
+    <div class="caps">
+      <div class="cap reveal"><div class="n">01</div><div><h3>Look development</h3><p>We design worlds, characters, creatures and props as locked visual references before production starts, so the AI output stays on-model across hundreds of shots.</p></div></div>
+      <div class="cap reveal"><div class="n">02</div><div><h3>Hybrid live-action + AI</h3><p>We shoot actors on a grey box stage or a practical set, then replace and extend the world with AI while keeping the real performance. Lighting plans are built with your DOP and gaffer.</p></div></div>
+      <div class="cap reveal"><div class="n">03</div><div><h3>On-set AI supervision</h3><p>An AI director and supervisor works on set with live AI previews, so shots are approved before the crew moves on. AI post starts on the dailies during the shoot.</p></div></div>
+      <div class="cap reveal"><div class="n">04</div><div><h3>AI previs &amp; storyboards</h3><p>Moving previs of key sequences before the shoot, so the director, client and crew all see the same film early.</p></div></div>
+      <div class="cap reveal"><div class="n">05</div><div><h3>VFX finishing</h3><p>Senior compositing in Nuke, clean-up, grading and 4K masters. AI shots are finished to the same standard as any VFX shot.</p></div></div>
+      <div class="cap reveal"><div class="n">06</div><div><h3>Asset libraries &amp; marketing</h3><p>Reusable asset libraries for sequels and series, plus teasers, key art and social cutdowns made from the same pipeline.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <div class="label reveal">How we work with you</div>
+    <h2 class="reveal">Three ways <em>to engage.</em></h2>
+    <p class="lead reveal">For features, series and big campaigns, we plug into your production at the level you need, from a remote AI team to a full AI studio on set.</p>
+    <div class="models">
+      <div class="model reveal"><div class="k">01 · Remote</div><h3>AI post team</h3><p>The lowest cost. We take your footage and deliver the AI shots remotely.</p><ul><li>Look development</li><li>Grey box shooting guide for your DOP</li><li>AI production of all hybrid shots</li></ul></div>
+      <div class="model rec reveal"><div class="k">02 · On-set hybrid</div><h3>AI on set</h3><p>Shots are approved on set, lighting is right the first time, and post starts during the shoot.</p><ul><li>Everything in Remote</li><li>AI director / supervisor on set</li><li>Live AI previews &amp; dailies-driven post</li></ul></div>
+      <div class="model reveal"><div class="k">03 · Full AI studio</div><h3>End-to-end</h3><p>More is locked on set, so post goes into polish. This includes previs, finishing and marketing.</p><ul><li>Everything in On-set hybrid</li><li>AI previs &amp; on-set AI station</li><li>Nuke finishing, 4K masters, asset library</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="label reveal">About</div>
+      <h2 class="reveal">Artem Skiy, <em>founder &amp; director.</em></h2>
+      <div class="facts reveal">
+        <div class="fact"><div class="k">Based in</div><div class="v">Tokyo, Japan</div></div>
+        <div class="fact"><div class="k">Roles</div><div class="v">Director · VFX / AI supervisor</div></div>
+        <div class="fact"><div class="k">Background</div><div class="v">Feature-film VFX</div></div>
+        <div class="fact"><div class="k">Languages</div><div class="v">English · Russian</div></div>
+      </div>
+    </div>
+    <div class="bio reveal">
+      <p>SLASH is led by Artem Skiy, a Russian-Canadian director based in Tokyo who came to directing from feature-film visual effects.</p>
+      <p>After years in VFX for feature films, Artem moved into commercials and built a portfolio with major international brands. He is known for combining CGI, AI-generated imagery and striking cinematography in work that feels modern but still cinematic.</p>
+      <p>Today he works with AI tools at the centre of production. He guides and shapes AI output so that every project has a clear, consistent visual identity, which is one of the key challenges in AI filmmaking. His short film <em>Useless</em> and his work for Bavaria show what that looks like on screen.</p>
+      <p>SLASH brings that together: the discipline of a film set, the precision of a VFX pipeline and the reach of AI.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="label reveal" style="margin-top:110px">Brands we've worked with</div>
+    <div class="clients reveal">
+      <span>Amazon</span><span>Range Rover</span><span>Suzuki</span><span>Infiniti</span><span>G-SHOCK / CASIO</span><span>Chivas Regal</span><span>Shiseido</span><span>Diesel</span><span>Jägermeister</span><span>Canada Goose</span><span>Urban Decay</span><span>Fitbit</span><span>Yamaha</span><span>YONEX</span><span>BEAMS</span><span>Jimmy Choo</span><span>Gymshark</span><span>Nippon Steel</span><span>Bavaria</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label reveal">Contact</div>
+    <h2 class="reveal">Let's make<br>something <em>impossible.</em></h2>
+    <div class="contact-grid reveal">
+      <div><div class="k">Email</div><a href="mailto:artyskiy@gmail.com">artyskiy@gmail.com</a></div>
+      <div><div class="k">Phone</div><a href="tel:+818088830947">+81 80 8883 0947</a></div>
+      <div><div class="k">Studio</div><div class="v">Tokyo, Japan — working worldwide</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>© <span id="yr"></span> SLASH. AI film production.</div>
+  <div><a href="https://vimeo.com/superartem" target="_blank" rel="noopener">Vimeo</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/artem.skiy/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://superartem.com" target="_blank" rel="noopener">superartem.com</a></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="x" id="lbx">Close ✕</button>
+  <div class="frame" id="lbf"></div>
+  <div class="cap-t" id="lbt"></div>
+</div>
+
+<script>
+// [id, title, client/line, category, featured-size or null, isAI]
+const WORK = [
+  [1247955620,"Useless","Short film","film","f-xl",true],
+  [1234933717,"Bavaria — ビール何か飲んでる場合だ","Commercial · Bavaria","commercial","f-l",true],
+  [1214463461,"Bavaria — Astronaut","Commercial · Bavaria","commercial","f-m",true],
+  [1206921835,"PROXY","Short film · documentary × AI","film","f-h",true],
+  [1216322891,"Amazon Flex 2026","TVCM · Amazon","commercial","f-h",false],
+  [1227224345,"Range Rover × Kammui","Commercial · Range Rover","commercial","f-s",false],
+  [1056968204,"Suzuki — Dawn of a New Era","Commercial · Suzuki","commercial","f-s",false],
+  [908981135,"G-SHOCK — Forged Carbon","Commercial · CASIO","commercial","f-s",false],
+  [1137982611,"Amazon Flex 2025","Commercial · Amazon","commercial",null,false],
+  [960883863,"Anest Iwata — No Theory","Commercial · Anest Iwata","commercial",null,false],
+  [948240795,"THK (director's cut)","Commercial · THK","commercial",null,false],
+  [944456244,"Nippon Steel Engineering — DX","Commercial · Nippon Steel","commercial",null,false],
+  [923262892,"Nippon Steel Engineering — Wind","Commercial · Nippon Steel","commercial",null,false],
+  [832490248,"Chivas Regal feat. Elaiza Ikeda","Commercial · Chivas","commercial",null,false],
+  [810062492,"Diesel — Wireless Speaker","Commercial · Diesel","commercial",null,false],
+  [785706185,"Infiniti QX55 — Piano Key Lights","Commercial · Infiniti","commercial",null,false],
+  [784964385,"Shiseido × MIKITYPE","Commercial · Shiseido","commercial",null,false],
+  [772919506,"Jägermeister — Night Embassy","Commercial · Jägermeister","commercial",null,false],
+  [684545619,"Diesel — True Wireless Earbuds","Commercial · Diesel","commercial",null,false],
+  [672248625,"Fitbit Sense — Smart","Commercial · Fitbit","commercial",null,false],
+  [572366997,"Yamaha","Commercial · Yamaha","commercial",null,false],
+  [502422092,"Urban Decay × G.E.M.","Commercial · Urban Decay","commercial",null,false],
+  [431512731,"Shiseido — Sublimic","Commercial · Shiseido","commercial",null,false],
+  [392855393,"YONEX — EZONE GT","Commercial · YONEX","commercial",null,false],
+  [391386289,"Jimmy Choo — Valentine's","Commercial · Jimmy Choo","commercial",null,false],
+  [378109821,"Gymshark — Hypersport","Commercial · Gymshark","commercial",null,false],
+  [343581746,"Canada Goose — Lofted Wool","Commercial · Canada Goose","commercial",null,false],
+  [373823691,"UD Trucks","Commercial · UD Trucks","commercial",null,false],
+  [715423140,"KOOOLA — Virtual Concert","Virtual production","film",null,false],
+  [697596471,"HANAMI","Film","film",null,false],
+  [649379012,"Maïa Barouh — HAFU","Music video","film",null,false],
+  [561689889,"FAKY — Take My Hand","Music video","film",null,false],
+  [490333218,"Leah Dou — CATS","Music video","film",null,false],
+  [315387713,"The Yellow Monkey — I Don't Know","Music video","film",null,false],
+  [314168175,"Onitsuka Tiger — Memories of Kobe","Film · Hype DC","film",null,false],
+];
+
+const featEl = document.getElementById('featured'), archEl = document.getElementById('archive');
+function tile(w){
+  const [id,t,c,cat,size,ai] = w;
+  const d = document.createElement('div');
+  d.className = 'tile reveal ' + (size||'');
+  d.dataset.vid = id; d.dataset.title = t; d.dataset.cat = cat; d.dataset.ai = ai ? '1':'0';
+  d.innerHTML = `<img alt="${t}" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <div class="play"></div>
+    <div class="meta"><div><div class="t">${t}</div><div class="c">${c}</div></div>${ai?'<span class="tag ai">AI</span>':''}</div>`;
+  return d;
+}
+WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
+
+// thumbnails from Vimeo oEmbed (CORS-enabled)
+const thumbCache = {};
+async function thumb(id, width=1280){
+  try{
+    const r = await fetch(`https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/${id}&width=${width}`);
+    const j = await r.json();
+    return j.thumbnail_url ? j.thumbnail_url.replace(/_\d+x\d+/, '_'+width) : null;
+  }catch(e){ return null; }
+}
+document.querySelectorAll('.tile').forEach(async el => {
+  const big = el.classList.contains('f-xl') || el.classList.contains('f-l');
+  const u = await thumb(el.dataset.vid, big ? 1920 : 960);
+  if(u){ el.querySelector('img').src = u; }
+});
+thumb(1247955620, 1920).then(u => { if(u) document.getElementById('heroImg').src = u; });
+
+// filters
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x===b));
+  const f = b.dataset.f;
+  document.querySelectorAll('#work .tile').forEach(el => {
+    const show = f==='all' || (f==='ai' ? el.dataset.ai==='1' : el.dataset.cat===f);
+    el.style.display = show ? '' : 'none';
+  });
+});
+
+// lightbox
+const lb = document.getElementById('lb'), lbf = document.getElementById('lbf'), lbt = document.getElementById('lbt');
+function openVid(id, title){
+  lbf.innerHTML = `<iframe src="https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&color=ff3b1f" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  lbt.textContent = title || ''; lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeVid(){ lb.classList.remove('open'); lbf.innerHTML=''; document.body.style.overflow=''; }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-vid]'); if(t){ e.preventDefault(); openVid(t.dataset.vid, t.dataset.title); }
+});
+document.getElementById('lbx').onclick = closeVid;
+lb.addEventListener('click', e => { if(e.target===lb) closeVid(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeVid(); });
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
