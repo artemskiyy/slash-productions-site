@@ -93,6 +93,9 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
 .tile .play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.3s;backdrop-filter:blur(6px)}
 .tile .play:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .tile:hover .play{opacity:1;transform:none}
+.tile .pv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .6s;z-index:1}
+.tile .pv.on{opacity:1}
+.tile .meta,.tile .play{z-index:2}
 .f-xl{grid-column:span 12;aspect-ratio:21/9}
 .f-l{grid-column:span 7}
 .f-m{grid-column:span 5;aspect-ratio:auto;min-height:100%}
@@ -361,11 +364,12 @@ function tile(w){
 WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
 
 // thumbnails from Vimeo oEmbed (CORS-enabled)
-const thumbCache = {};
+const thumbCache = {}, DUR = {};
 async function thumb(id, width=1280){
   try{
     const r = await fetch(`https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/${id}&width=${width}`);
     const j = await r.json();
+    if(j.duration) DUR[id] = j.duration;
     return j.thumbnail_url ? j.thumbnail_url.replace(/_\d+x\d+/, '_'+width) : null;
   }catch(e){ return null; }
 }
@@ -376,6 +380,27 @@ document.querySelectorAll('.tile').forEach(async el => {
   img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
   img.src = u || `https://vumbnail.com/${el.dataset.vid}.jpg`;
 });
+// hover preview: muted Vimeo background player plays while the cursor is on a tile
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.querySelectorAll('.tile').forEach(el => {
+    let timer, fr;
+    el.addEventListener('mouseenter', () => {
+      timer = setTimeout(() => {
+        const id = el.dataset.vid, d = DUR[id] || 0;
+        const start = d > 20 ? Math.round(Math.min(d * 0.2, 40)) : 0;
+        const w = el.clientWidth, h = el.clientHeight;
+        let fw = w, fh = w * 9 / 16; if (fh < h) { fh = h; fw = h * 16 / 9; }
+        fr = document.createElement('iframe');
+        fr.className = 'pv'; fr.allow = 'autoplay; fullscreen'; fr.setAttribute('aria-hidden','true'); fr.tabIndex = -1;
+        fr.style.width = Math.ceil(fw + 2) + 'px'; fr.style.height = Math.ceil(fh + 2) + 'px';
+        fr.src = `https://player.vimeo.com/video/${id}?background=1&muted=1&loop=1&autoplay=1&quality=540p&dnt=1#t=${start}s`;
+        fr.onload = () => setTimeout(() => fr && fr.classList.add('on'), 900);
+        el.appendChild(fr);
+      }, 180);
+    });
+    el.addEventListener('mouseleave', () => { clearTimeout(timer); if (fr) { fr.remove(); fr = null; } });
+  });
+}
 // hero slideshow
 const HERO = [[1247955620,'Useless — short film'],[1234933717,'Bavaria — commercial'],[832490248,'Chivas Regal — commercial'],[1216322891,'Amazon Flex 2026 — TVCM']];
 const hm = document.getElementById('heroMedia'), hc = document.getElementById('heroCap'), hct = document.getElementById('heroCapT');
