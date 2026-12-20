@@ -371,7 +371,7 @@ WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
 // thumbnails from Vimeo oEmbed (CORS-enabled)
 const thumbCache = {}, DUR = {};
 // local posters where the Vimeo thumbnail has big on-screen text that fights the tile title
-const POSTER = {1234933717: 'img/hero-bavaria.jpg', 832490248: 'img/hero-chivas.jpg'};
+const POSTER = {832490248: 'img/hero-chivas.jpg'};
 // thumbnails with baked-in letterbox / pillarbox bars get zoomed to fill the tile
 const ZOOM = {1227224345: 1.3, 948240795: 1.18, 391386289: 1.12, 649379012: 1.3, 697596471: 1.45, 1137982611: 1.08};
 async function thumb(id, width=1280){
@@ -438,8 +438,8 @@ const navEl = document.querySelector('nav');
 const navSolid = () => navEl.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', navSolid, {passive:true}); navSolid();
 // hero slideshow
-// clean frames (no logos or supers) grabbed from each film; Useless uses its Vimeo poster
-const HERO = [[1247955620,'Useless — short film'],[1234933717,'Bavaria — commercial','img/hero-bavaria.jpg'],[832490248,'Chivas Regal — commercial','img/hero-chivas.jpg'],[1216322891,'Amazon Flex 2026 — TVCM','img/hero-amazon.jpg']];
+// Chivas and Amazon Flex use clean frames grabbed from the films (no logos or supers); the rest use their Vimeo posters
+const HERO = [[1247955620,'Useless — short film'],[1234933717,'Bavaria — commercial'],[832490248,'Chivas Regal — commercial','img/hero-chivas.jpg'],[1216322891,'Amazon Flex 2026 — TVCM','img/hero-amazon.jpg'],[572366997,'Yamaha — commercial']];
 const hm = document.getElementById('heroMedia'), hc = document.getElementById('heroCap'), hct = document.getElementById('heroCapT');
 const himgs = HERO.map(([id, , local], i) => { const im = document.createElement('img'); im.alt=''; hm.appendChild(im);
   if (local) im.src = local; else thumb(id, 1920).then(u => { im.src = u || `https://vumbnail.com/${id}.jpg`; }); return im; });
