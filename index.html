@@ -371,9 +371,9 @@ WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
 // thumbnails from Vimeo oEmbed (CORS-enabled)
 const thumbCache = {}, DUR = {};
 // local posters where the Vimeo thumbnail has big on-screen text that fights the tile title
-const POSTER = {832490248: 'img/hero-chivas.jpg'};
+const POSTER = {832490248: 'img/hero-chivas-face.jpg'};
 // thumbnails with baked-in letterbox / pillarbox bars get zoomed to fill the tile
-const ZOOM = {572366997: 1.34, 1227224345: 1.3, 948240795: 1.18, 391386289: 1.12, 649379012: 1.3, 697596471: 1.45, 1137982611: 1.08};
+const ZOOM = {572366997: 1.34, 1227224345: 1.3, 948240795: 1.18, 391386289: 1.12, 649379012: 1.3, 697596471: 1.45, 1137982611: 1.08, 960883863: 1.36, 923262892: 1.26};
 async function thumb(id, width=1280){
   try{
     const r = await fetch(`https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/${id}&width=${width}`);
