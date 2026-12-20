@@ -66,6 +66,8 @@ section{padding:clamp(80px,12vh,150px) 0;border-top:1px solid var(--line)}
 .label:before{content:"";width:28px;height:1px;background:var(--accent)}
 h2{font-weight:500;font-size:clamp(34px,5vw,76px);line-height:1;letter-spacing:-.03em;max-width:18ch}
 h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+h2.two-line{max-width:none}
+@media (min-width:900px){h2.two-line span{white-space:nowrap}}
 .lead{font-size:clamp(17px,1.5vw,21px);color:#cfcfcf;max-width:62ch;margin-top:26px}
 
 /* pillars */
@@ -201,7 +203,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 <section id="studio">
   <div class="wrap">
     <div class="label reveal">The studio</div>
-    <h2 class="reveal">Film production, VFX and AI. <em>One team, one pipeline.</em></h2>
+    <h2 class="reveal two-line"><span>Film production, VFX and AI.</span><br><em>One team, one pipeline.</em></h2>
     <p class="lead reveal">Most AI studios start from prompts. We start from the shot. SLASH plans, shoots and finishes like a traditional production company, then uses AI where it gives you scale, speed and images you couldn't afford otherwise. The result looks like cinema, not like a demo.</p>
     <div class="pillars reveal">
       <div class="pillar"><div class="n">01</div><h3>AI production, first</h3><p>AI-native commercials, short films and hybrid features. We build look development, characters and worlds, then hold them consistent from the first frame to the last. That consistency is the hardest problem in AI filmmaking.</p></div>
