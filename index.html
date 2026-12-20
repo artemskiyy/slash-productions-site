@@ -93,7 +93,7 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
 .tile .play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.3s;backdrop-filter:blur(6px)}
 .tile .play:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .tile:hover .play{opacity:1;transform:none}
-.tile .pv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .6s;z-index:1}
+.tile .pv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .25s;z-index:1}
 .tile .pv.on{opacity:1}
 .tile .meta,.tile .play{z-index:2}
 .f-xl{grid-column:span 12;aspect-ratio:21/9}
@@ -381,25 +381,44 @@ document.querySelectorAll('.tile').forEach(async el => {
   img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
   img.src = u || `https://vumbnail.com/${el.dataset.vid}.jpg`;
 });
-// hover preview: muted Vimeo background player plays while the cursor is on a tile
+// hover preview: each tile preloads a muted, paused Vimeo player as it scrolls into view,
+// already cued to its start point, so hovering only has to send "play".
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const players = new Map(); // contentWindow -> state
+  const send = (st, method, value) => st.fr.contentWindow.postMessage(JSON.stringify(value === undefined ? {method} : {method, value}), 'https://player.vimeo.com');
+  window.addEventListener('message', e => {
+    if (e.origin !== 'https://player.vimeo.com') return;
+    const st = players.get(e.source); if (!st) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    if (d.event === 'ready') {
+      st.ready = true;
+      send(st, 'addEventListener', 'playing');
+      send(st, 'setVolume', 0);
+      const d = DUR[st.id] || 0; if (d > 20) send(st, 'setCurrentTime', Math.round(Math.min(d * 0.2, 40)));
+      if (st.hover) send(st, 'play');
+    } else if (d.event === 'playing' && st.hover) {
+      st.fr.classList.add('on');
+    }
+  });
+  const prep = el => {
+    if (el._pv) return el._pv;
+    const id = el.dataset.vid;
+    const fr = document.createElement('iframe');
+    fr.className = 'pv'; fr.allow = 'autoplay; fullscreen'; fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+    const size = () => { const w = el.clientWidth, h = el.clientHeight; let fw = w, fh = w * 9 / 16; if (fh < h) { fh = h; fw = h * 16 / 9; }
+      fr.style.width = Math.ceil(fw + 2) + 'px'; fr.style.height = Math.ceil(fh + 2) + 'px'; };
+    size();
+    fr.src = `https://player.vimeo.com/video/${id}?api=1&autoplay=0&muted=1&loop=1&controls=0&autopause=0&title=0&byline=0&portrait=0&dnt=1&quality=540p&playsinline=1`;
+    el.appendChild(fr);
+    const st = { fr, size, id, ready: false, hover: false };
+    players.set(fr.contentWindow, st);
+    return (el._pv = st);
+  };
+  const io = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { prep(en.target); io.unobserve(en.target); } }), { rootMargin: '400px 0px' });
   document.querySelectorAll('.tile').forEach(el => {
-    let timer, fr;
-    el.addEventListener('mouseenter', () => {
-      timer = setTimeout(() => {
-        const id = el.dataset.vid, d = DUR[id] || 0;
-        const start = d > 20 ? Math.round(Math.min(d * 0.2, 40)) : 0;
-        const w = el.clientWidth, h = el.clientHeight;
-        let fw = w, fh = w * 9 / 16; if (fh < h) { fh = h; fw = h * 16 / 9; }
-        fr = document.createElement('iframe');
-        fr.className = 'pv'; fr.allow = 'autoplay; fullscreen'; fr.setAttribute('aria-hidden','true'); fr.tabIndex = -1;
-        fr.style.width = Math.ceil(fw + 2) + 'px'; fr.style.height = Math.ceil(fh + 2) + 'px';
-        fr.src = `https://player.vimeo.com/video/${id}?background=1&muted=1&loop=1&autoplay=1&quality=540p&dnt=1#t=${start}s`;
-        fr.onload = () => setTimeout(() => fr && fr.classList.add('on'), 900);
-        el.appendChild(fr);
-      }, 180);
-    });
-    el.addEventListener('mouseleave', () => { clearTimeout(timer); if (fr) { fr.remove(); fr = null; } });
+    io.observe(el);
+    el.addEventListener('mouseenter', () => { const st = prep(el); st.hover = true; st.size(); if (st.ready) send(st, 'play'); });
+    el.addEventListener('mouseleave', () => { const st = el._pv; if (!st) return; st.hover = false; st.fr.classList.remove('on'); if (st.ready) send(st, 'pause'); });
   });
 }
 // hero slideshow
