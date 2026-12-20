@@ -89,7 +89,7 @@ h2.two-line{max-width:none}
 .tile{position:relative;cursor:pointer;overflow:hidden;background:#151515;aspect-ratio:16/9}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.92;transform:scale(var(--z,1))}
 .tile:hover img{transform:scale(calc(var(--z,1) * 1.045));opacity:1}
-.tile .meta{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tile .meta{position:absolute;inset:auto 0 0 0;padding:56px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,0) 100%);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .tile .t{font-weight:500;font-size:clamp(15px,1.3vw,19px);line-height:1.2}
 .tile .c{font-size:12px;color:#bbb;letter-spacing:.06em;margin-top:4px}
 .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
@@ -107,7 +107,7 @@ h2.two-line{max-width:none}
 .f-s{grid-column:span 4}
 @media(max-width:900px){.featured>*{grid-column:span 12!important;aspect-ratio:16/9!important}}
 .archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
-.archive .tile .meta{padding:14px 16px}
+.archive .tile .meta{padding:44px 16px 14px}
 .archive .tile .t{font-size:15px}
 .more{margin-top:40px;text-align:center}
 
