@@ -395,9 +395,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       send(st, 'addEventListener', 'playing');
       send(st, 'setVolume', 0);
       const d = DUR[st.id] || 0; if (d > 20) send(st, 'setCurrentTime', Math.round(Math.min(d * 0.2, 40)));
-      if (st.hover) send(st, 'play');
-    } else if (d.event === 'playing' && st.hover) {
-      st.fr.classList.add('on');
+      send(st, 'play'); // brief silent play to buffer the first frames, paused again below
+    } else if (d.event === 'playing') {
+      if (st.hover) st.fr.classList.add('on');
+      else if (!st.primed) send(st, 'pause');
+      st.primed = true;
     }
   });
   const prep = el => {
