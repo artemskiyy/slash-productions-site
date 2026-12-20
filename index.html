@@ -87,8 +87,8 @@ h2.two-line{max-width:none}
 .filters button.on,.filters button:hover{border-color:#fff;color:#fff}
 .featured{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:48px}
 .tile{position:relative;cursor:pointer;overflow:hidden;background:#151515;aspect-ratio:16/9}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.92}
-.tile:hover img{transform:scale(1.045);opacity:1}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.92;transform:scale(var(--z,1))}
+.tile:hover img{transform:scale(calc(var(--z,1) * 1.045));opacity:1}
 .tile .meta{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .tile .t{font-weight:500;font-size:clamp(15px,1.3vw,19px);line-height:1.2}
 .tile .c{font-size:12px;color:#bbb;letter-spacing:.06em;margin-top:4px}
@@ -371,7 +371,9 @@ WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
 // thumbnails from Vimeo oEmbed (CORS-enabled)
 const thumbCache = {}, DUR = {};
 // local posters where the Vimeo thumbnail has big on-screen text that fights the tile title
-const POSTER = {1234933717: 'img/hero-bavaria.jpg'};
+const POSTER = {1234933717: 'img/hero-bavaria.jpg', 832490248: 'img/hero-chivas.jpg'};
+// thumbnails with baked-in letterbox / pillarbox bars get zoomed to fill the tile
+const ZOOM = {1227224345: 1.3, 948240795: 1.18, 391386289: 1.12, 649379012: 1.3, 697596471: 1.45, 1137982611: 1.08};
 async function thumb(id, width=1280){
   try{
     const r = await fetch(`https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/${id}&width=${width}`);
@@ -383,6 +385,7 @@ async function thumb(id, width=1280){
 document.querySelectorAll('.tile').forEach(async el => {
   const big = el.classList.contains('f-xl') || el.classList.contains('f-l');
   const img = el.querySelector('img');
+  if (ZOOM[el.dataset.vid]) img.style.setProperty('--z', ZOOM[el.dataset.vid]);
   if (POSTER[el.dataset.vid]) { img.src = POSTER[el.dataset.vid]; thumb(el.dataset.vid); return; }
   const u = await thumb(el.dataset.vid, big ? 1920 : 960);
   img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
