@@ -28,7 +28,8 @@ img{display:block;max-width:100%}
 .wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);transition:background .3s,padding .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-bottom-color:rgba(255,255,255,.08)}
 .logo{font-weight:800;letter-spacing:.02em;font-size:20px;display:flex;align-items:center;gap:2px}
 .logo b{color:var(--accent);font-weight:800;transform:skewX(-8deg);display:inline-block;margin:0 1px}
 nav ul{display:flex;gap:28px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
@@ -269,7 +270,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
       <h2 class="reveal two-line">Artem Skiy,<br><em>founder &amp; <span class="nw">creative director.</span></em></h2>
       <div class="facts reveal">
         <div class="fact"><div class="k">Based in</div><div class="v">Tokyo, Japan</div></div>
-        <div class="fact"><div class="k">Roles</div><div class="v">Creative director · Film director · AI / VFX artist &amp; supervisor</div></div>
+        <div class="fact"><div class="k">Roles</div><div class="v">Creative director · Film director · AI&nbsp;/&nbsp;VFX artist &amp;&nbsp;supervisor</div></div>
         <div class="fact"><div class="k">Background</div><div class="v">15 years as a commercial director and in VFX</div></div>
         <div class="fact"><div class="k">Languages</div><div class="v">English · Russian · Japanese</div></div>
       </div>
@@ -369,6 +370,8 @@ WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
 
 // thumbnails from Vimeo oEmbed (CORS-enabled)
 const thumbCache = {}, DUR = {};
+// local posters where the Vimeo thumbnail has big on-screen text that fights the tile title
+const POSTER = {1234933717: 'img/hero-bavaria.jpg'};
 async function thumb(id, width=1280){
   try{
     const r = await fetch(`https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/${id}&width=${width}`);
@@ -379,8 +382,9 @@ async function thumb(id, width=1280){
 }
 document.querySelectorAll('.tile').forEach(async el => {
   const big = el.classList.contains('f-xl') || el.classList.contains('f-l');
-  const u = await thumb(el.dataset.vid, big ? 1920 : 960);
   const img = el.querySelector('img');
+  if (POSTER[el.dataset.vid]) { img.src = POSTER[el.dataset.vid]; thumb(el.dataset.vid); return; }
+  const u = await thumb(el.dataset.vid, big ? 1920 : 960);
   img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
   img.src = u || `https://vumbnail.com/${el.dataset.vid}.jpg`;
 });
@@ -426,6 +430,10 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     el.addEventListener('mouseleave', () => { const st = el._pv; if (!st) return; st.hover = false; st.fr.classList.remove('on'); if (st.ready) send(st, 'pause'); });
   });
 }
+// nav gets a solid bar once the page scrolls, so text never runs under it
+const navEl = document.querySelector('nav');
+const navSolid = () => navEl.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', navSolid, {passive:true}); navSolid();
 // hero slideshow
 // clean frames (no logos or supers) grabbed from each film; Useless uses its Vimeo poster
 const HERO = [[1247955620,'Useless — short film'],[1234933717,'Bavaria — commercial','img/hero-bavaria.jpg'],[832490248,'Chivas Regal — commercial','img/hero-chivas.jpg'],[1216322891,'Amazon Flex 2026 — TVCM','img/hero-amazon.jpg']];
