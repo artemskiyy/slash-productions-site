@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLASH — AI Film Production, Tokyo</title>
-<meta name="description" content="SLASH is a Tokyo-based AI film production company with deep roots in classical film production and feature-film VFX. Commercials, films and hybrid live-action + AI productions.">
+<meta name="description" content="SLASH is a Tokyo-based AI film production company with deep roots in classical film production and feature-film VFX. Commercials, films and hybrid live-action + AI productions, plus event production and light installations.">
 <meta property="og:title" content="SLASH — AI Film Production, Tokyo">
 <meta property="og:description" content="AI film production built on real filmmaking. Commercials, films and hybrid live-action + AI productions, led by creative director and AI / VFX supervisor Artem Skiy.">
 <meta property="og:type" content="website">
@@ -135,6 +135,42 @@ h2.two-line{max-width:none}
 .model li:before{content:"— ";color:var(--accent)}
 @media(max-width:900px){.models{grid-template-columns:1fr}}
 
+/* what we do */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.lanes a{padding:26px var(--pad) 28px;border-right:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(17px,1.5vw,22px);font-weight:500;letter-spacing:-.01em;transition:background .25s}
+.lanes a:last-child{border-right:0}
+.lanes a span{color:var(--accent)}
+.lanes a:hover{background:var(--bg2)}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}.lanes a{border-right:0;border-bottom:1px solid var(--line);padding-top:18px;padding-bottom:18px}.lanes a:last-child{border-bottom:0}}
+
+/* events + installations */
+.shots{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:16px}
+.shot{position:relative;overflow:hidden;background:#151515;aspect-ratio:4/5;grid-column:span 3}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot video{opacity:0;transition:opacity .3s}
+.shot.playing video{opacity:1}
+.shot figcaption{position:absolute;inset:auto 0 0 0;z-index:2;padding:64px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,0) 100%)}
+.shot .t{font-weight:500;font-size:clamp(16px,1.3vw,19px);line-height:1.2}
+.shot .c{font-size:13px;color:#c4c4c4;margin-top:5px}
+.shot.s-full{grid-column:span 12;aspect-ratio:21/9;margin-top:48px}
+.shot.s-full figcaption{padding:110px clamp(20px,3vw,44px) clamp(20px,3vw,40px)}
+.shot.s-full h3{font-weight:500;font-size:clamp(28px,4vw,60px);letter-spacing:-.03em;line-height:1.05}
+.shot.s-full p{color:#d6d6d6;max-width:56ch;margin-top:12px;font-size:clamp(15px,1.2vw,18px)}
+.shot.s-full a{display:inline-block;margin-top:14px;font-size:14px;border-bottom:1px solid var(--accent)}
+.shot.s-8{grid-column:span 8;aspect-ratio:auto}
+.shot.s-4{grid-column:span 4}
+.shot.s-7{grid-column:span 7;aspect-ratio:16/9}
+.shot-btn{position:absolute;inset:0;z-index:3;width:100%;height:100%;background:none;border:0;cursor:pointer}
+.shot-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.shot-btn:after{content:"";position:absolute;top:18px;right:18px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 4px rgba(0,0,0,.7));transition:opacity .2s}
+.shot.playing .shot-btn:after{opacity:0}
+.svc{grid-column:span 5;padding:0 0 0 clamp(0px,2vw,32px);display:flex;flex-direction:column;justify-content:center;list-style:none}
+.svc li{border-top:1px solid var(--line);padding:16px 0;font-size:16px;color:var(--mute)}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc b{display:block;color:var(--fg);font-weight:500;font-size:18px;letter-spacing:-.01em}
+@media(max-width:900px){.shot{grid-column:span 6}.shot.s-8,.shot.s-4,.shot.s-7,.svc{grid-column:span 12}.shot.s-8,.shot.s-4{aspect-ratio:3/2}.shot.s-4 img{object-position:50% 25%}.shot.s-full{aspect-ratio:4/5}.shot.s-full img{object-position:82% 50%}.svc{padding:14px 0 0}}
+@media(max-width:520px){.shots{gap:10px}.shot figcaption{padding:48px 14px 14px}.shot.s-4{aspect-ratio:4/5}}
+
 /* about */
 .about{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
 .about .bio p{font-size:clamp(17px,1.35vw,20px);color:#d0d0d0;margin-bottom:22px}
@@ -178,10 +214,12 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 <nav>
   <a href="#top" class="logo" aria-label="SLASH home">SLASH<b>/</b></a>
   <ul>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#work">Film</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#installations">Art</a></li>
     <li class="hide-m"><a href="#studio">Studio</a></li>
     <li class="hide-m"><a href="#capabilities">Capabilities</a></li>
-    <li><a href="#about">About</a></li>
+    <li class="hide-m"><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -199,6 +237,12 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
     </div>
   </div>
 </header>
+
+<div class="lanes" role="navigation" aria-label="What we do">
+  <a href="#work">AI film &amp; commercials <span aria-hidden="true">↓</span></a>
+  <a href="#events">Event production <span aria-hidden="true">↓</span></a>
+  <a href="#installations">Art installations <span aria-hidden="true">↓</span></a>
+</div>
 
 <main>
 
@@ -263,6 +307,56 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
   </div>
 </section>
 
+<section id="events">
+  <div class="wrap">
+    <div class="label reveal">Event production</div>
+    <h2 class="reveal two-line"><span class="nw">Festivals, parties</span><br><em class="nw">and brand events.</em></h2>
+    <p class="lead reveal">We design and run events from the first site visit to load-out: concept, stage and space design, lighting, lasers and crew. We also put on our own festival, INTERGALACTIC.</p>
+    <figure class="shot s-full reveal">
+      <img src="img/events/intergalactic.jpg" alt="Blue laser light fanning over the forest site at night, with the INTERGALACTIC logo drawn in laser above a lit wooden pavilion" loading="lazy">
+      <figcaption>
+        <h3>INTERGALACTIC</h3>
+        <p>Our boutique art and music festival in Japan. Two nights and two stages, with custom light installations, lasers and live acts built around each venue.</p>
+        <a href="https://www.instagram.com/intergalactic.festival/" target="_blank" rel="noopener">@intergalactic.festival ↗</a>
+      </figcaption>
+    </figure>
+    <div class="shots">
+      <figure class="shot reveal"><img src="img/events/planetfall.jpg" alt="Beams of blue laser light over the crowd and main stage" loading="lazy"><figcaption><div class="t">Planetfall</div><div class="c">Oct 2026 · Ooba Camp Village, Tokyo</div></figcaption></figure>
+      <figure class="shot reveal"><img src="img/events/the-station.jpg" alt="DJ framed by banks of white LED bars under a green laser" loading="lazy"><figcaption><div class="t">The Station</div><div class="c">Apr &amp; Jun 2026 · Utopia/Dystopia, Shibuya</div></figcaption></figure>
+      <figure class="shot reveal"><img src="img/events/forest-colony.jpg" alt="Red and blue lasers crossing above the DJ booth" loading="lazy"><figcaption><div class="t">Forest Colony</div><div class="c">Oct 2025 · Ooba Camp Village, Tokyo</div></figcaption></figure>
+      <figure class="shot reveal"><img src="img/events/first-contact.jpg" alt="Green laser drawing across a hillside above a crowd at night" loading="lazy"><figcaption><div class="t">First Contact</div><div class="c">May 2025 · Beach rave, Chiba</div></figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot s-7 reveal"><img src="img/events/ckb-preparty.jpg" alt="Car lit red among vertical LED tubes and haze in a warehouse" loading="lazy"><figcaption><div class="t">CKB Preparty</div><div class="c">Apr 2026 · Shin-Kiba Garden Factory, Tokyo · Lighting, lasers and LED installations</div></figcaption></figure>
+      <ul class="svc reveal">
+        <li><b>Concept &amp; space design</b>Stages, chill areas and art zones planned around the venue.</li>
+        <li><b>Lighting, lasers &amp; LED</b>Designed, installed and operated by our own crew.</li>
+        <li><b>Production &amp; crew</b>Planning, schedule, load-in, show running and load-out.</li>
+        <li><b>Film &amp; content</b>AI visuals, teasers and aftermovies from our film team.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="installations">
+  <div class="wrap">
+    <div class="label reveal">Art installations</div>
+    <h2 class="reveal two-line"><span class="nw">We turn spaces</span><br><em class="nw">into light.</em></h2>
+    <p class="lead reveal">Light sculpture, projection mapping and interactive pieces for festivals, venues and brands. We make them with ENTROPY, the Tokyo collective of light, sound and code that Artem is a member of.</p>
+    <div class="shots" style="margin-top:48px">
+      <figure class="shot s-8 reveal"><img src="img/art/cliff-projection.jpg" alt="Green and orange light covering a sea cliff at dusk" loading="lazy"><figcaption><div class="t">Sea cliff in light</div><div class="c">First Contact, Chiba, 2025</div></figcaption></figure>
+      <figure class="shot s-4 reveal"><img src="img/art/projection-dancers.jpg" alt="Two projected ballet dancers made of points of light" loading="lazy"><figcaption><div class="t">Projected dancers</div><div class="c">Planetfall, Tokyo, 2026</div></figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot reveal" data-loop="img/art/led-tube-sculpture.mp4"><img src="img/art/led-tube-sculpture.jpg" alt="Suspended sculpture of LED tubes in blue haze" loading="lazy"><figcaption><div class="t">LED tube sculpture</div><div class="c">Light and haze</div></figcaption></figure>
+      <figure class="shot reveal"><img src="img/art/led-ring.jpg" alt="Large ring of LED light behind a DJ" loading="lazy"><figcaption><div class="t">LED ring</div><div class="c">Planetfall main stage, 2026</div></figcaption></figure>
+      <figure class="shot reveal" data-loop="img/art/neon-haze.mp4"><img src="img/art/neon-haze.jpg" alt="Motorcycle surrounded by magenta LED tubes" loading="lazy"><figcaption><div class="t">Neon and haze set</div><div class="c">CKB Preparty, 2026</div></figcaption></figure>
+      <figure class="shot reveal" data-loop="img/art/point-cloud.mp4"><img src="img/art/point-cloud.jpg" alt="Phone controlling a live 3D point cloud" loading="lazy"><figcaption><div class="t">Point-cloud app</div><div class="c">Interactive, controlled by phone</div></figcaption></figure>
+    </div>
+    <p class="note reveal">Planetfall and Forest Colony photos by Walker.</p>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap about">
     <div>
@@ -279,6 +373,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
       <p>SLASH is led by Artem Skiy, a Russian-Canadian director based in Tokyo who came to directing from feature-film visual effects.</p>
       <p>After years in VFX for feature films, Artem moved into commercials and built a portfolio with major international brands. He is known for combining CGI, AI-generated imagery and striking cinematography in work that feels modern but still cinematic.</p>
       <p>Today he works with AI tools at the centre of production. He guides and shapes AI output so that every project has a clear, consistent visual identity, which is one of the key challenges in AI filmmaking. His short film <em>Useless</em> and his campaign for Bavaria show what that looks like on screen.</p>
+      <p>Away from the screen, he runs the INTERGALACTIC festival and builds light installations with the ENTROPY collective.</p>
       <p>SLASH brings that together: the discipline of a film set, the precision of a VFX pipeline and the reach of AI.</p>
     </div>
   </div>
@@ -305,7 +400,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 </main>
 
 <footer>
-  <div>© <span id="yr"></span> SLASH. AI film production.</div>
+  <div>© <span id="yr"></span> SLASH. AI film, events and light art.</div>
   <div><a href="https://vimeo.com/superartem" target="_blank" rel="noopener">Vimeo</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/artem.skiy/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://superartem.com" target="_blank" rel="noopener">superartem.com</a></div>
 </footer>
 
@@ -473,6 +568,25 @@ document.addEventListener('click', e => {
 document.getElementById('lbx').onclick = closeVid;
 lb.addEventListener('click', e => { if(e.target===lb) closeVid(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeVid(); });
+
+// short silent loops in the installations grid: hover or focus on desktop, tap on touch. Some of them strobe, so nothing autoplays.
+document.querySelectorAll('.shot[data-loop]').forEach(el => {
+  const v = document.createElement('video');
+  v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.src = el.dataset.loop;
+  v.setAttribute('aria-hidden', 'true');
+  el.querySelector('img').after(v);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'shot-btn'; b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', 'Play clip: ' + el.querySelector('.t').textContent);
+  el.appendChild(b);
+  const set = on => { b.setAttribute('aria-pressed', on); if (on) v.play().catch(() => {}); else { v.pause(); el.classList.remove('playing'); } };
+  v.addEventListener('playing', () => el.classList.add('playing'));
+  b.addEventListener('click', () => set(v.paused));
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    el.addEventListener('mouseenter', () => set(true));
+    el.addEventListener('mouseleave', () => set(false));
+  }
+});
 
 // reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
