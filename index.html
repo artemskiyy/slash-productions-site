@@ -164,6 +164,10 @@ h2.two-line{max-width:none}
 .shot-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 .shot-btn:after{content:"";position:absolute;top:18px;right:18px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 4px rgba(0,0,0,.7));transition:opacity .2s}
 .shot.playing .shot-btn:after{opacity:0}
+.shot-gal:after{content:none}
+.shot[data-gallery] img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot .n-ph{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;line-height:1;padding:8px 11px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;transition:background .2s}
+@media(hover:hover){.shot[data-gallery]:hover img{transform:scale(1.03)}.shot[data-gallery]:hover .n-ph{background:var(--accent)}}
 .svc{grid-column:span 5;padding:0 0 0 clamp(0px,2vw,32px);display:flex;flex-direction:column;justify-content:center;list-style:none}
 .svc li{border-top:1px solid var(--line);padding:16px 0;font-size:16px;color:var(--mute)}
 .svc li:last-child{border-bottom:1px solid var(--line)}
@@ -206,6 +210,26 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
+
+/* event photo gallery: a horizontal strip that swipes and snaps */
+.gal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#070707;color:#fff;overflow:hidden}
+.gal[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.gal::backdrop{background:#070707}
+.gal-top,.gal-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad)}
+.gal-top h3{font-weight:500;font-size:clamp(18px,1.6vw,24px);line-height:1.2;letter-spacing:-.01em}
+.gal-top p,.gal-bot{font-size:13px;color:#b5b5b5}
+.gal-top p{margin-top:4px}
+.gal button{flex:none;min-width:44px;height:44px;background:none;border:1px solid rgba(255,255,255,.28);border-radius:99px;color:#fff;font:inherit;font-size:16px;cursor:pointer;transition:background .2s,opacity .2s}
+.gal button:hover{background:rgba(255,255,255,.14)}
+.gal button:disabled{opacity:.3;cursor:default;background:none}
+.gal :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gal-strip{--h:calc(100vh - 170px);--h:calc(100dvh - 170px);display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.gal-strip::-webkit-scrollbar{display:none}
+.gal-strip:before,.gal-strip:after{content:"";flex:none;width:50vw}
+.gal-strip img{flex:none;display:block;height:auto;width:min(calc(100vw - 2*var(--pad)),calc(var(--h)*var(--r)));aspect-ratio:var(--r);background:#151515;scroll-snap-align:center;scroll-snap-stop:always;opacity:.35;transition:opacity .35s;cursor:pointer}
+.gal-strip img.on{opacity:1;cursor:default}
+.gal-nav{display:flex;align-items:center;gap:12px}
+.gal-nav span{min-width:56px;text-align:center;font-variant-numeric:tabular-nums;color:#fff}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-media img{transition:opacity .6s}.hero-media img.on{transform:scale(calc(var(--z,1) * 1.04))}}
 </style>
 </head>
@@ -321,13 +345,13 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
       </figcaption>
     </figure>
     <div class="shots">
-      <figure class="shot reveal"><img src="img/events/planetfall.jpg" alt="Beams of blue laser light over the crowd and main stage" loading="lazy"><figcaption><div class="t">Planetfall</div><div class="c">Oct 2026 · Ooba Camp Village, Tokyo</div></figcaption></figure>
-      <figure class="shot reveal"><img src="img/events/the-station.jpg" alt="DJ framed by banks of white LED bars under a green laser" loading="lazy"><figcaption><div class="t">The Station</div><div class="c">Apr &amp; Jun 2026 · Utopia/Dystopia, Shibuya</div></figcaption></figure>
-      <figure class="shot reveal"><img src="img/events/forest-colony.jpg" alt="Red and blue lasers crossing above the DJ booth" loading="lazy"><figcaption><div class="t">Forest Colony</div><div class="c">Oct 2025 · Ooba Camp Village, Tokyo</div></figcaption></figure>
-      <figure class="shot reveal"><img src="img/events/first-contact.jpg" alt="Green laser drawing across a hillside above a crowd at night" loading="lazy"><figcaption><div class="t">First Contact</div><div class="c">May 2025 · Beach rave, Chiba</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="planetfall"><img src="img/events/planetfall.jpg" alt="Beams of blue laser light over the crowd and main stage" loading="lazy"><figcaption><div class="t">Planetfall</div><div class="c">Oct 2026 · Ooba Camp Village, Tokyo</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="the-station"><img src="img/events/the-station.jpg" alt="DJ framed by banks of white LED bars under a green laser" loading="lazy"><figcaption><div class="t">The Station</div><div class="c">Apr &amp; Jun 2026 · Utopia/Dystopia, Shibuya</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="forest-colony"><img src="img/events/forest-colony.jpg" alt="Red and blue lasers crossing above the DJ booth" loading="lazy"><figcaption><div class="t">Forest Colony</div><div class="c">Oct 2025 · Ooba Camp Village, Tokyo</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="first-contact"><img src="img/events/first-contact.jpg" alt="Green laser drawing across a hillside above a crowd at night" loading="lazy"><figcaption><div class="t">First Contact</div><div class="c">May 2025 · Beach rave, Chiba</div></figcaption></figure>
     </div>
     <div class="shots">
-      <figure class="shot s-7 reveal"><img src="img/events/ckb-preparty.jpg" alt="Car lit red among vertical LED tubes and haze in a warehouse" loading="lazy"><figcaption><div class="t">CKB Preparty</div><div class="c">Apr 2026 · Shin-Kiba Garden Factory, Tokyo · Lighting, lasers and LED installations</div></figcaption></figure>
+      <figure class="shot s-7 reveal" data-gallery="ckb-preparty"><img src="img/events/ckb-preparty.jpg" alt="Car lit red among vertical LED tubes and haze in a warehouse" loading="lazy"><figcaption><div class="t">CKB Preparty</div><div class="c">Apr 2026 · Shin-Kiba Garden Factory, Tokyo · Lighting, lasers and LED installations</div></figcaption></figure>
       <ul class="svc reveal">
         <li><b>Concept &amp; space design</b>Stages, chill areas and art zones planned around the venue.</li>
         <li><b>Lighting, lasers &amp; LED</b>Designed, installed and operated by our own crew.</li>
@@ -409,6 +433,12 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
   <div class="frame" id="lbf"></div>
   <div class="cap-t" id="lbt"></div>
 </div>
+
+<dialog class="gal" id="gal" aria-labelledby="gal-t">
+  <div class="gal-top"><div><h3 id="gal-t"></h3><p id="gal-c"></p></div><button type="button" id="gal-x" aria-label="Close gallery" autofocus>✕</button></div>
+  <div class="gal-strip" id="gal-s"></div>
+  <div class="gal-bot"><div id="gal-by"></div><div class="gal-nav"><button type="button" id="gal-p" aria-label="Previous photo">←</button><span id="gal-n" aria-live="polite"></span><button type="button" id="gal-f" aria-label="Next photo">→</button></div></div>
+</dialog>
 
 <script>
 // [id, title, client/line, category, featured-size or null, isAI]
@@ -542,7 +572,7 @@ let hi = 0;
 function showHero(i){ hi = i; himgs.forEach((im,k)=>im.classList.toggle('on', k===i)); hct.textContent = HERO[i][1]; hc.dataset.vid = HERO[i][0]; hc.dataset.title = HERO[i][1]; }
 himgs[0].addEventListener('load', () => showHero(0), {once:true});
 hct.textContent = HERO[0][1]; hc.dataset.vid = HERO[0][0]; hc.dataset.title = HERO[0][1];
-setInterval(() => { if(!document.hidden && !lb.classList.contains('open')) showHero((hi+1) % HERO.length); }, 5500);
+setInterval(() => { if(!document.hidden && !lb.classList.contains('open') && !document.getElementById('gal').open) showHero((hi+1) % HERO.length); }, 5500);
 
 // filters
 document.getElementById('filters').addEventListener('click', e => {
@@ -586,6 +616,140 @@ document.querySelectorAll('.shot[data-loop]').forEach(el => {
     el.addEventListener('mouseenter', () => set(true));
     el.addEventListener('mouseleave', () => set(false));
   }
+});
+
+// event galleries: photos live in img/events/<key>/01.jpg, 02.jpg ... as [width/height, description]
+const GALLERIES = {
+  "planetfall": {by:"Photos by Walker", photos:[
+    [0.666,"Blue laser beams over the crowd and main stage"],
+    [0.666,"INTERGALACTIC logo drawn in laser above the lit pavilion"],
+    [0.666,"Guest laughing on the dance floor"],
+    [0.663,"Guest in a cat-ear hat posing under the laser logo"],
+    [0.666,"DJ on the main stage in blue beams and haze"],
+    [0.666,"Old television with a video game under a pink neon sign"],
+    [0.666,"Two dancers in glowing UV costumes"],
+    [1.400,"The wooden main stage lit up in the forest at night"],
+    [0.666,"Guest in a floral shirt watching the lasers"],
+    [1.501,"DJ in front of a glowing LED ring"],
+    [0.906,"Green lasers crossing over the crowd"],
+    [0.666,"Friends by the DJ booth in candlelight"],
+    [1.501,"INTERGALACTIC logo projected as points of light"],
+    [0.666,"Guests resting under blankets in red light"],
+    [0.666,"Guest smiling on the dance floor"],
+    [0.666,"People around a fire drum with the blue stage behind them"],
+    [0.666,"Mist and long shadows on the path through the site"],
+    [1.501,"Daytime crowd dancing outdoors"],
+    [0.666,"Guests relaxing outside in the morning"],
+    [1.501,"Morning at the pavilion with smoke rising from the fire"],
+  ]},
+  "the-station": {by:"", photos:[
+    [0.800,"DJ between banks of LED bars under a green laser fan"],
+    [0.666,"Crowd silhouettes in front of a blue ring of light"],
+    [1.501,"DJ playing to a packed room in red light"],
+    [0.666,"DJ under white lasers, in black and white"],
+    [1.501,"DJ silhouette with a green laser crossing the room"],
+    [1.501,"DJ smiling behind the decks in front of LED bars"],
+    [1.333,"Crowd dancing right at the DJ booth"],
+    [1.500,"DJ reaching over the decks in red light"],
+    [1.501,"Crowd from behind in purple light"],
+    [1.333,"Dancers on shoulders in the middle of the crowd"],
+    [1.501,"DJ in magenta light with blurred hands"],
+    [1.501,"Hands and phones raised toward a blue laser fan"],
+  ]},
+  "forest-colony": {by:"Photos by Walker", photos:[
+    [0.750,"Red and blue lasers crossing above the DJ booth"],
+    [0.750,"Two guests in yellow jackets in front of a lit pagoda"],
+    [0.750,"DJ under a blue laser canopy"],
+    [0.750,"DJ smiling in red light"],
+    [0.750,"Wide red laser beams over the stage and crowd"],
+    [0.750,"Live act with a didgeridoo and sampler in blue light"],
+    [0.750,"Dancer in sunglasses, laughing"],
+    [0.750,"Abstract red laser drawing in the trees"],
+    [0.750,"DJ surrounded by plants and glowing objects"],
+    [0.750,"Guest laughing in blue light"],
+    [0.750,"Yellow laser beams over the DJ"],
+    [0.750,"Silhouette with raised hands against red light"],
+  ]},
+  "first-contact": {by:"", photos:[
+    [0.800,"Green laser line drawn across the hillside above the crowd"],
+    [1.498,"Guests between tall LED tubes on the beach at night"],
+    [0.800,"Sunset behind the rocks on the beach"],
+    [0.800,"Group sitting in a red tent under a mirror ball"],
+    [0.800,"Purple and green laser fan over the dance floor"],
+    [0.667,"Dancer with a raised arm, LED tubes behind"],
+    [0.800,"DJ in violet light"],
+    [0.667,"Coloured laser light spilling over the grass"],
+    [1.498,"Guests among LED tubes in green light"],
+    [1.498,"Friends in a red tent looking out to sea"],
+    [1.508,"People walking along the shore at dusk"],
+    [1.501,"Rainbow over the sea in the morning"],
+  ]},
+  "ckb-preparty": {by:"", photos:[
+    [0.750,"Orange and green laser beams over the DJ and crowd"],
+    [0.750,"Red sports car under a fan of red lasers"],
+    [1.333,"Red car among magenta LED tubes on a wet-look floor"],
+    [0.750,"Red and blue beams over the main room"],
+    [0.750,"Car between green LED tubes in haze"],
+    [0.750,"White and blue lasers above parked cars"],
+    [0.750,"Dark car in red haze and LED tubes"],
+    [1.333,"White car with red underglow and an LED installation"],
+    [0.750,"Blue main room with a fan of red lasers"],
+  ]},
+};
+const gal = document.getElementById('gal'), galS = document.getElementById('gal-s'), galN = document.getElementById('gal-n'),
+      galP = document.getElementById('gal-p'), galF = document.getElementById('gal-f');
+let gi = 0, gImgs = [];
+function galMark(i){
+  gi = i;
+  gImgs.forEach((im, k) => { im.classList.toggle('on', k===i); if (Math.abs(k-i) < 3 && !im.src) im.src = im.dataset.src; });
+  galN.textContent = `${i+1} / ${gImgs.length}`; galP.disabled = i===0; galF.disabled = i===gImgs.length-1;
+}
+function galGo(i, smooth = true){
+  const im = gImgs[i]; if (!im) return;
+  const calm = !smooth || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  galS.scrollTo({left: im.offsetLeft - galS.offsetLeft - (galS.clientWidth - im.offsetWidth)/2, behavior: calm ? 'instant' : 'smooth'});
+}
+function openGal(key, fig){
+  const g = GALLERIES[key];
+  document.getElementById('gal-t').textContent = fig.querySelector('.t').textContent;
+  document.getElementById('gal-c').textContent = fig.querySelector('.c').textContent;
+  document.getElementById('gal-by').textContent = g.by;
+  gImgs = g.photos.map(([r, alt], i) => {
+    const im = new Image(); im.alt = alt; im.style.setProperty('--r', r);
+    im.dataset.src = `img/events/${key}/${String(i+1).padStart(2,'0')}.jpg`;
+    im.addEventListener('click', () => { if (i !== gi) galGo(i); });
+    return im;
+  });
+  galS.replaceChildren(...gImgs);
+  document.body.style.overflow = 'hidden';
+  gal.showModal(); galMark(0); galGo(0, false);
+  history.pushState({gal:1}, '');  // so the phone's back button closes the gallery
+}
+const closeGal = () => { if (history.state && history.state.gal) history.back(); else gal.close(); };
+addEventListener('popstate', () => { if (gal.open) gal.close(); });
+gal.addEventListener('cancel', e => { e.preventDefault(); closeGal(); });
+gal.addEventListener('close', () => { document.body.style.overflow = ''; galS.replaceChildren(); gImgs = []; if (history.state && history.state.gal) history.back(); });
+document.getElementById('gal-x').onclick = closeGal;
+galP.onclick = () => galGo(gi-1);
+galF.onclick = () => galGo(gi+1);
+gal.addEventListener('keydown', e => {
+  if (e.key==='ArrowLeft' || e.key==='ArrowRight') { e.preventDefault(); galGo(gi + (e.key==='ArrowRight' ? 1 : -1)); }
+});
+galS.addEventListener('scroll', () => {
+  const mid = galS.scrollLeft + galS.clientWidth/2;
+  let best = 0, bd = Infinity;
+  gImgs.forEach((im, k) => { const d = Math.abs(im.offsetLeft - galS.offsetLeft + im.offsetWidth/2 - mid); if (d < bd) { bd = d; best = k; } });
+  if (gImgs.length && best !== gi) galMark(best);
+}, {passive:true});
+addEventListener('resize', () => { if (gal.open) galGo(gi, false); });
+document.querySelectorAll('.shot[data-gallery]').forEach(fig => {
+  const key = fig.dataset.gallery, n = GALLERIES[key].photos.length;
+  const tag = document.createElement('span'); tag.className = 'n-ph'; tag.textContent = `${n} photos`; tag.setAttribute('aria-hidden', 'true');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'shot-btn shot-gal'; b.setAttribute('aria-haspopup', 'dialog');
+  b.setAttribute('aria-label', `Open gallery: ${fig.querySelector('.t').textContent}, ${n} photos`);
+  b.addEventListener('click', () => openGal(key, fig));
+  fig.append(tag, b);
 });
 
 // reveal on scroll
