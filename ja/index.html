@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<!-- Built from ../index.html by tools/build_ja.py. Do not edit by hand. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLASH — AI映像制作プロダクション（東京）</title>
+<meta name="description" content="SLASHは、実写の映像制作と長編映画のVFXをルーツに持つ、東京のAI映像制作プロダクションです。CM、映画、実写とAIのハイブリッド制作に加え、イベント制作やライトインスタレーションも手がけます。">
+<meta property="og:title" content="SLASH — AI映像制作プロダクション（東京）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:description" content="本物の映像技術で、AI映像をつくる。クリエイティブディレクター兼AI／VFXスーパーバイザーのArtem Skiyが率い、CM、映画、実写とAIのハイブリッド制作を手がけます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slash.show/ja/">
+<link rel="canonical" href="https://slash.show/ja/">
+<link rel="alternate" hreflang="en" href="https://slash.show/">
+<link rel="alternate" hreflang="ja" href="https://slash.show/ja/">
+<link rel="alternate" hreflang="x-default" href="https://slash.show/">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M40 8 L24 56' stroke='%23ff3b1f' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;600;800&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#111; --line:#232323; --fg:#ededed; --mute:#8a8a8a; --accent:#ff3b1f;
+  --sans:"Inter Tight",system-ui,-apple-system,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);transition:background .3s,padding .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-bottom-color:rgba(255,255,255,.08)}
+.logo{font-weight:800;letter-spacing:.02em;font-size:20px;display:flex;align-items:center;gap:2px}
+.logo b{color:var(--accent);font-weight:800;transform:skewX(-8deg);display:inline-block;margin:0 1px}
+nav ul{display:flex;gap:28px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+nav ul a{opacity:.85}
+nav ul a:hover{opacity:1}
+nav ul{align-items:center;white-space:nowrap}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:99px;overflow:hidden;letter-spacing:.06em;white-space:nowrap}
+.lang a{padding:6px 12px}
+.lang a[aria-current]{background:#fff;color:#000;opacity:1}
+/* phones: only the language you can switch to */
+@media(max-width:900px){nav ul{gap:18px}nav ul li.hide-m{display:none}}
+@media(max-width:760px){nav ul{gap:clamp(8px,3.2vw,16px);font-size:11px;letter-spacing:.06em}.lang a[aria-current]{display:none}.lang a{padding:8px 9px}}
+@media(max-width:360px){.logo{font-size:17px}nav ul,html:lang(ja) nav ul{gap:7px;font-size:10px;letter-spacing:0}.lang a{padding:8px 7px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-media{position:absolute;inset:0;background:#000}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(calc(var(--z,1) * 1.04));transition:opacity 1.6s ease,transform 7s linear}
+.hero-media img.on{opacity:.85;transform:scale(calc(var(--z,1) * 1.1))}
+.hero-cap{position:absolute;z-index:3;right:var(--pad);bottom:clamp(40px,8vh,90px);display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:13px;letter-spacing:.04em;cursor:pointer;transition:.25s}
+.hero-cap:hover{border-color:var(--accent);background:rgba(255,59,31,.25)}
+.hero-cap .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero-cap .hc-play{color:#bbb;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:4px}
+@media(max-width:760px){.hero-cap{right:auto;left:var(--pad);top:76px;bottom:auto}}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.15) 55%,rgba(10,10,10,0) 100%),linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,.55) 65%,rgba(10,10,10,.97) 100%)}
+@keyframes drift{to{transform:scale(1.12) translateX(-2%)}}
+.hero-inner{position:relative;z-index:2;padding:0 var(--pad) clamp(40px,8vh,90px)}
+@media(max-width:760px){.hero-inner{padding-top:150px}}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.kicker span{color:var(--accent)}
+h1{font-weight:500;font-size:clamp(42px,7vw,128px);line-height:1.06;letter-spacing:-.035em;max-width:none}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero-sub{margin-top:28px;max-width:58ch;color:#cfcfcf;font-size:clamp(16px,1.35vw,19px)}
+.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #fff;border-radius:999px;font-size:14px;letter-spacing:.04em;transition:.25s;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.solid{background:#fff;color:#000}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn .tri{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* sections */
+section{padding:clamp(80px,12vh,150px) 0;border-top:1px solid var(--line)}
+.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;gap:14px;align-items:center;margin-bottom:40px}
+.label:before{content:"";width:28px;height:1px;background:var(--accent)}
+h2{font-weight:500;font-size:clamp(34px,5vw,76px);line-height:1.08;letter-spacing:-.03em;max-width:18ch}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+h2.two-line{max-width:none}
+.nw{white-space:nowrap}
+@media (max-width:520px){h1 .nw,h2.two-line .nw{white-space:normal}}
+.lead{font-size:clamp(17px,1.5vw,21px);color:#cfcfcf;max-width:62ch;margin-top:26px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:64px;border:1px solid var(--line)}
+.pillar{background:var(--bg);padding:36px 30px 40px}
+.pillar .n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--accent);line-height:1}
+.pillar h3{font-weight:500;font-size:22px;margin:22px 0 12px;letter-spacing:-.01em}
+.pillar p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* work grid */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);color:var(--mute);padding:9px 16px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{border-color:#fff;color:#fff}
+.featured{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:48px}
+.tile{position:relative;cursor:pointer;overflow:hidden;background:#151515;aspect-ratio:16/9}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.92;transform:scale(var(--z,1))}
+.tile:hover img{transform:scale(calc(var(--z,1) * 1.045));opacity:1}
+.tile .meta{position:absolute;inset:auto 0 0 0;padding:56px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,0) 100%);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tile .t{font-weight:500;font-size:clamp(15px,1.3vw,19px);line-height:1.2}
+.tile .c{font-size:12px;color:#bbb;letter-spacing:.06em;margin-top:4px}
+.tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
+.tag.ai{border-color:var(--accent);color:#fff;background:var(--accent)}
+.tile .play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.3s;backdrop-filter:blur(6px)}
+.tile .play:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.tile:hover .play{opacity:1;transform:none}
+.tile .pv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .25s;z-index:1}
+.tile .pv.on{opacity:1}
+.tile .meta,.tile .play{z-index:2}
+.f-xl{grid-column:span 12;aspect-ratio:21/9}
+.f-l{grid-column:span 7}
+.f-m{grid-column:span 5;aspect-ratio:auto;min-height:100%}
+.f-h{grid-column:span 6}
+.f-s{grid-column:span 4}
+@media(max-width:900px){.featured>*{grid-column:span 12!important;aspect-ratio:16/9!important}}
+.archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+.archive .tile .meta{padding:44px 16px 14px}
+.archive .tile .t{font-size:15px}
+.more{margin-top:40px;text-align:center}
+
+/* AI note */
+.note{margin-top:28px;font-size:13px;color:var(--mute)}
+.note b{color:var(--accent);font-weight:500}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;margin-top:64px}
+.cap{border-top:1px solid var(--line);padding:28px 0 30px;display:grid;grid-template-columns:56px 1fr;gap:10px}
+.cap .n{color:var(--accent);font-size:13px;letter-spacing:.1em;padding-top:5px}
+.cap h3{font-weight:500;font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.cap p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.caps{grid-template-columns:1fr}}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.model{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;gap:14px;background:var(--bg2)}
+.model.rec{border-color:var(--accent)}
+.model .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.model.rec .k{color:var(--accent)}
+.model h3{font-weight:500;font-size:26px;letter-spacing:-.02em}
+.model p{color:#bdbdbd;font-size:15px}
+.model ul{list-style:none;margin-top:6px;display:grid;gap:8px;font-size:14.5px;color:var(--mute)}
+.model li:before{content:"— ";color:var(--accent)}
+@media(max-width:900px){.models{grid-template-columns:1fr}}
+
+/* what we do */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.lanes a{padding:26px var(--pad) 28px;border-right:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(17px,1.5vw,22px);font-weight:500;letter-spacing:-.01em;transition:background .25s}
+.lanes a:last-child{border-right:0}
+.lanes a span{color:var(--accent)}
+.lanes a:hover{background:var(--bg2)}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}.lanes a{border-right:0;border-bottom:1px solid var(--line);padding-top:18px;padding-bottom:18px}.lanes a:last-child{border-bottom:0}}
+
+/* events + installations */
+.shots{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:16px}
+.shot{position:relative;overflow:hidden;background:#151515;aspect-ratio:4/5;grid-column:span 3}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot video{opacity:0;transition:opacity .3s}
+.shot.playing video{opacity:1}
+.shot figcaption{position:absolute;inset:auto 0 0 0;z-index:2;padding:64px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,0) 100%)}
+.shot .t{font-weight:500;font-size:clamp(16px,1.3vw,19px);line-height:1.2}
+.shot .c{font-size:13px;color:#c4c4c4;margin-top:5px}
+.shot.s-full{grid-column:span 12;aspect-ratio:21/9;margin-top:48px}
+.shot.s-full figcaption{padding:110px clamp(20px,3vw,44px) clamp(20px,3vw,40px)}
+.shot.s-full h3{font-weight:500;font-size:clamp(28px,4vw,60px);letter-spacing:-.03em;line-height:1.05}
+.shot.s-full p{color:#d6d6d6;max-width:56ch;margin-top:12px;font-size:clamp(15px,1.2vw,18px)}
+.shot.s-full a{display:inline-block;margin-top:14px;font-size:14px;border-bottom:1px solid var(--accent)}
+.shot.s-8{grid-column:span 8;aspect-ratio:auto}
+.shot.s-4{grid-column:span 4}
+.shot.s-7{grid-column:span 7;aspect-ratio:16/9}
+.shot-btn{position:absolute;inset:0;z-index:3;width:100%;height:100%;background:none;border:0;cursor:pointer}
+.shot-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.shot-btn:after{content:"";position:absolute;top:18px;right:18px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 4px rgba(0,0,0,.7));transition:opacity .2s}
+.shot.playing .shot-btn:after{opacity:0}
+.shot-gal:after{content:none}
+.shot[data-gallery] img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot .n-ph{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;line-height:1;padding:8px 11px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;transition:background .2s}
+@media(hover:hover){.shot[data-gallery]:hover img{transform:scale(1.03)}.shot[data-gallery]:hover .n-ph{background:var(--accent)}}
+.svc{grid-column:span 5;padding:0 0 0 clamp(0px,2vw,32px);display:flex;flex-direction:column;justify-content:center;list-style:none}
+.svc li{border-top:1px solid var(--line);padding:16px 0;font-size:16px;color:var(--mute)}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc b{display:block;color:var(--fg);font-weight:500;font-size:18px;letter-spacing:-.01em}
+@media(max-width:900px){.shot{grid-column:span 6}.shot.s-8,.shot.s-4,.shot.s-7,.svc{grid-column:span 12}.shot.s-8,.shot.s-4{aspect-ratio:3/2}.shot.s-4 img{object-position:50% 25%}.shot.s-full{aspect-ratio:4/5}.shot.s-full img{object-position:82% 50%}.svc{padding:14px 0 0}}
+@media(max-width:520px){.shots{gap:10px}.shot figcaption{padding:48px 14px 14px}.shot.s-4{aspect-ratio:4/5}}
+
+/* about */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+.about .bio p{font-size:clamp(17px,1.35vw,20px);color:#d0d0d0;margin-bottom:22px}
+.about .bio p:first-child{font-size:clamp(22px,2vw,30px);color:#fff;line-height:1.3;letter-spacing:-.01em}
+.facts{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.fact{background:var(--bg);padding:22px}
+.fact .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.fact .v{margin-top:8px;font-size:16px}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:40px}}
+
+/* clients */
+.clients{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:56px;font-size:clamp(20px,2.4vw,36px);font-weight:500;letter-spacing:-.02em;color:#6f6f6f}
+.clients span{transition:color .2s}
+.clients span:hover{color:#fff}
+
+/* contact */
+.contact{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.contact h2{max-width:none;font-size:clamp(46px,9vw,150px);line-height:1.02}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;border-top:1px solid var(--line);padding-top:30px}
+.contact-grid .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.contact-grid a,.contact-grid div.v{font-size:clamp(17px,1.6vw,22px)}
+.contact-grid a:hover{color:var(--accent)}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:var(--pad)}
+.lb.open{display:flex}
+.lb .frame{width:min(1400px,100%);aspect-ratio:16/9;max-height:84vh;background:#000}
+.lb iframe{width:100%;height:100%;border:0}
+.lb .x{position:absolute;top:18px;right:var(--pad);font-size:13px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;background:none;border:0;color:#fff;font-family:inherit}
+.lb .cap-t{position:absolute;bottom:22px;left:var(--pad);font-size:14px;color:#bbb}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* event photo gallery: a horizontal strip that swipes and snaps */
+.gal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#070707;color:#fff;overflow:hidden}
+.gal[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.gal::backdrop{background:#070707}
+.gal-top,.gal-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad)}
+.gal-top h3{font-weight:500;font-size:clamp(18px,1.6vw,24px);line-height:1.2;letter-spacing:-.01em}
+.gal-top p,.gal-bot{font-size:13px;color:#b5b5b5}
+.gal-top p{margin-top:4px}
+.gal button{flex:none;min-width:44px;height:44px;background:none;border:1px solid rgba(255,255,255,.28);border-radius:99px;color:#fff;font:inherit;font-size:16px;cursor:pointer;transition:background .2s,opacity .2s}
+.gal button:hover{background:rgba(255,255,255,.14)}
+.gal button:disabled{opacity:.3;cursor:default;background:none}
+.gal :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gal-strip{--h:calc(100vh - 170px);--h:calc(100dvh - 170px);display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.gal-strip::-webkit-scrollbar{display:none}
+.gal-strip:before,.gal-strip:after{content:"";flex:none;width:50vw}
+.gal-strip img{flex:none;display:block;height:auto;width:min(calc(100vw - 2*var(--pad)),calc(var(--h)*var(--r)));aspect-ratio:var(--r);background:#151515;scroll-snap-align:center;scroll-snap-stop:always;opacity:.35;transition:opacity .35s;cursor:pointer}
+.gal-strip img.on{opacity:1;cursor:default}
+.gal-nav{display:flex;align-items:center;gap:12px}
+.gal-nav span{min-width:56px;text-align:center;font-variant-numeric:tabular-nums;color:#fff}
+
+/* Japanese page: upright mincho for accents, looser leading, no tight Latin tracking */
+:lang(ja){--sans:"Inter Tight","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+html:lang(ja) body{line-height:1.85;line-break:strict}
+html:lang(ja) :is(h1,h2,h3,.t,.c){word-break:auto-phrase}
+html:lang(ja) :is(h1,h2) em{font-style:normal;letter-spacing:0}
+html:lang(ja) h1{font-size:clamp(28px,7vw,120px);line-height:1.28;letter-spacing:-.01em}
+@media(max-width:520px){html:lang(ja) h1{font-size:9vw}}
+html:lang(ja) h2{font-size:clamp(28px,4.4vw,66px);line-height:1.35;letter-spacing:0;max-width:none}
+html:lang(ja) .about h2{font-size:clamp(26px,3vw,46px)}
+html:lang(ja) .contact .wrap{width:100%}
+html:lang(ja) .contact h2{font-size:clamp(38px,8vw,130px);line-height:1.2}
+html:lang(ja) :is(.hero-sub,.lead,.bio p,.pillar p,.cap p,.model p){letter-spacing:.02em}
+html:lang(ja) :is(.hero-sub,.lead){max-width:44em}
+html:lang(ja) .about .bio p:first-child{line-height:1.6}
+html:lang(ja) :is(.t,.c,h3){line-height:1.45}
+html:lang(ja) :is(nav ul,.kicker,.label,.model .k,.fact .k,.contact-grid .k){letter-spacing:.08em}
+html:lang(ja) .pillar .n{font-family:"Instrument Serif",serif}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-media img{transition:opacity .6s}.hero-media img.on{transform:scale(calc(var(--z,1) * 1.04))}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo" aria-label="SLASH ホーム">SLASH<b>/</b></a>
+  <ul>
+    <li><a href="#work">映像</a></li>
+    <li><a href="#events">イベント</a></li>
+    <li><a href="#installations">アート</a></li>
+    <li class="hide-m"><a href="#studio">スタジオ</a></li>
+    <li class="hide-m"><a href="#capabilities">できること</a></li>
+    <li class="hide-m"><a href="#about">代表紹介</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+    <li class="lang"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="ja" lang="ja" aria-current="true">日本語</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-media" id="heroMedia"></div>
+  <button class="hero-cap" id="heroCap" type="button"><span class="dot"></span><span id="heroCapT"></span><span class="hc-play">▶ 再生</span></button>
+  <div class="hero-inner">
+    <div class="kicker"><span>●</span>&nbsp; SLASH — AI映像制作 · 東京</div>
+    <h1><span class="nw">AI映像制作を、</span><br><span class="nw"><em>本物の</em>映像技術で。</span></h1>
+    <p class="hero-sub">SLASHは、AIでCMや映画をつくる映像制作プロダクションです。率いるのは、長編映画のVFX出身で、グローバルブランドの実写制作を長年手がけてきたディレクター。撮影現場で培った精度をAIに持ち込み、すべてのカットを一貫したルックで、放送・劇場品質に仕上げます。</p>
+    <div class="cta">
+      <button class="btn solid" data-vid="1213059557" data-title="SLASH — ショーリール 2026"><span class="tri"></span> リールを見る</button>
+      <a class="btn" href="#contact">プロジェクトを相談する</a>
+    </div>
+  </div>
+</header>
+
+<div class="lanes" role="navigation" aria-label="事業内容">
+  <a href="#work">AI映像・CM <span aria-hidden="true">↓</span></a>
+  <a href="#events">イベント制作 <span aria-hidden="true">↓</span></a>
+  <a href="#installations">アートインスタレーション <span aria-hidden="true">↓</span></a>
+</div>
+
+<main>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="label reveal">スタジオについて</div>
+    <h2 class="reveal two-line"><span class="nw">映像制作も、VFXも、AIも。</span><br><em class="nw">ひとつのチームで。</em></h2>
+    <p class="lead reveal">多くのAIスタジオはプロンプトから始めます。私たちは「カット」から始めます。企画、撮影、仕上げまでの進め方は従来の制作会社と同じ。そのうえで、スケールやスピード、これまでの予算では難しかった映像が必要なところにAIを使います。目指すのは、AIのデモではなく、映画として成立する映像です。</p>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="n">01</div><h3>まず、AI映像制作</h3><p>AIを前提としたCM、短編、ハイブリッド長編。ルック、キャラクター、世界観をつくり込み、最初のフレームから最後まで一貫性を保ちます。この一貫性こそ、AI映像でもっとも難しい課題です。</p></div>
+      <div class="pillar"><div class="n">02</div><h3>長編映画のVFXがルーツ</h3><p>土台にあるのは、合成、CG、仕上げといった長編映画のVFX技術です。AIカットもすべて、Nukeでの合成からグレーディングまで本格的なポストプロダクションを通し、クリーンな4Kマスターで納品します。</p></div>
+      <div class="pillar"><div class="n">03</div><h3>実写の制作も</h3><p>演出、スタッフィング、撮影、ポストプロダクションまで、東京で実写CMをフルサポート。Amazon、Suzuki、Range Rover、<span class="nw">G-SHOCK</span>、Chivasなど、数多くのブランドとご一緒しています。カメラが必要な仕事なら、カメラを回します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <div class="label reveal">主な作品</div>
+        <h2 class="reveal">AI映像と<em>CM</em></h2>
+      </div>
+      <div class="filters reveal" id="filters">
+        <button class="on" data-f="all">すべて</button>
+        <button data-f="ai">AI</button>
+        <button data-f="commercial">CM</button>
+        <button data-f="film">映画・音楽</button>
+      </div>
+    </div>
+    <div class="featured" id="featured"></div>
+    <div class="archive" id="archive"></div>
+    <div class="more"><a class="btn" href="https://vimeo.com/superartem" target="_blank" rel="noopener">Vimeoですべての作品を見る ↗</a></div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="label reveal">できること</div>
+    <h2 class="reveal two-line"><span class="nw">最初のルックから、</span><br><span class="nw"><em>最終マスターまで。</em></span></h2>
+    <div class="caps">
+      <div class="cap reveal"><div class="n">01</div><div><h3>ルックデベロップメント</h3><p>世界観、キャラクター、クリーチャー、小道具のデザインを制作開始前に固め、ビジュアルの基準として確定します。数百カットにわたっても、AIの出力がデザインからぶれません。</p></div></div>
+      <div class="cap reveal"><div class="n">02</div><div><h3>実写＋AIのハイブリッド</h3><p>グレーボックスのステージや実際のセットで俳優を撮影し、本物の演技を残したまま、AIで背景や世界を置き換え、広げます。照明プランは撮影監督、照明技師の方と一緒に組み立てます。</p></div></div>
+      <div class="cap reveal"><div class="n">03</div><div><h3>現場でのAIスーパーバイズ</h3><p>AIディレクター兼スーパーバイザーが現場に入り、AIプレビューをその場で確認。次のカットに進む前にOKを出せます。撮影期間中から、デイリー素材を使ってAIのポスト作業を始めます。</p></div></div>
+      <div class="cap reveal"><div class="n">04</div><div><h3>AIプリビズ・絵コンテ</h3><p>重要なシーンを撮影前に動くプリビズで可視化。監督、クライアント、スタッフが早い段階で同じ完成イメージを共有できます。</p></div></div>
+      <div class="cap reveal"><div class="n">05</div><div><h3>VFX仕上げ</h3><p>経験豊富なコンポジターによるNukeでの合成、クリーンアップ、グレーディング、4Kマスター制作。AIカットも、通常のVFXカットと同じ基準で仕上げます。</p></div></div>
+      <div class="cap reveal"><div class="n">06</div><div><h3>アセットライブラリと宣伝素材</h3><p>続編やシリーズで再利用できるアセットライブラリを構築。ティザー、キービジュアル、SNS用の短尺版も同じ工程から制作します。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <div class="label reveal">ご依頼のかたち</div>
+    <h2 class="reveal">選べる、<em class="nw">3つの体制。</em></h2>
+    <p class="lead reveal">長編映画、シリーズ、大型キャンペーンに。リモートのAIチームから、撮影現場に常設するフルAIスタジオまで、必要な規模で制作に加わります。</p>
+    <div class="models">
+      <div class="model reveal"><div class="k">01 · リモート</div><h3>AIポストチーム</h3><p>もっとも費用を抑えられるプラン。撮影素材をお預かりし、AIカットをリモートで制作、納品します。</p><ul><li>ルックデベロップメント</li><li>撮影監督向けグレーボックス撮影ガイド</li><li>全ハイブリッドカットのAI制作</li></ul></div>
+      <div class="model rec reveal"><div class="k">02 · オンセット・ハイブリッド</div><h3>現場にAIチーム</h3><p>カットのOKはその場で。照明も最初から正しく決まり、撮影中にポスト作業が始まります。</p><ul><li>「リモート」のすべての内容</li><li>AIディレクター／スーパーバイザーの現場参加</li><li>現場でのAIプレビューと、デイリーからのポスト作業</li></ul></div>
+      <div class="model reveal"><div class="k">03 · フルAIスタジオ</div><h3>企画から納品まで一貫</h3><p>現場でより多くを確定させ、ポストでは磨き上げに集中できます。プリビズ、仕上げ、宣伝素材まで含みます。</p><ul><li>「オンセット・ハイブリッド」のすべての内容</li><li>AIプリビズと現場AIステーション</li><li>Nukeでの仕上げ、4Kマスター、アセットライブラリ</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="label reveal">イベント制作</div>
+    <h2 class="reveal two-line"><span class="nw">フェス、パーティー、</span><br><em class="nw">ブランドイベント。</em></h2>
+    <p class="lead reveal">最初の会場下見から撤収まで、イベントの設計と運営を担います。コンセプト、ステージと空間のデザイン、照明、レーザー、スタッフの手配まで。自社フェスティバル「INTERGALACTIC」も主催しています。</p>
+    <figure class="shot s-full reveal">
+      <img src="../img/events/intergalactic.jpg" alt="夜の森の会場に広がる青いレーザー光と、木造パビリオンの上にレーザーで描かれたINTERGALACTICのロゴ" loading="lazy">
+      <figcaption>
+        <h3>INTERGALACTIC</h3>
+        <p>日本で開催する、小規模でこだわりのアート＆ミュージックフェスティバル。2晩、2ステージ。会場ごとにつくり込むオリジナルのライトインスタレーション、レーザー、ライブアクト。</p>
+        <a href="https://www.instagram.com/intergalactic.festival/" target="_blank" rel="noopener">@intergalactic.festival ↗</a>
+      </figcaption>
+    </figure>
+    <div class="shots">
+      <figure class="shot reveal" data-gallery="planetfall"><img src="../img/events/planetfall.jpg" alt="観客とメインステージの上を走る青いレーザー光" loading="lazy"><figcaption><div class="t">Planetfall</div><div class="c">2026年10月 · おおばキャンプ村（東京）</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="the-station"><img src="../img/events/the-station.jpg" alt="緑のレーザーの下、白いLEDバーに囲まれたDJ" loading="lazy"><figcaption><div class="t">The Station</div><div class="c">2026年4月・6月 · UTOPIA/DYSTOPIA（渋谷）</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="forest-colony"><img src="../img/events/forest-colony.jpg" alt="DJブースの上で交差する赤と青のレーザー" loading="lazy"><figcaption><div class="t">Forest Colony</div><div class="c">2025年10月 · おおばキャンプ村（東京）</div></figcaption></figure>
+      <figure class="shot reveal" data-gallery="first-contact"><img src="../img/events/first-contact.jpg" alt="夜、観客の頭上の山肌に描かれた緑のレーザー" loading="lazy"><figcaption><div class="t">First Contact</div><div class="c">2025年5月 · ビーチレイヴ（千葉）</div></figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot s-7 reveal" data-gallery="ckb-preparty"><img src="../img/events/ckb-preparty.jpg" alt="倉庫のスモークの中、縦に並ぶLEDチューブに囲まれ赤く照らされた車" loading="lazy"><figcaption><div class="t">CKB Preparty</div><div class="c">2026年4月 · GARDEN新木場FACTORY（東京） · 照明、レーザー、LEDインスタレーション</div></figcaption></figure>
+      <ul class="svc reveal">
+        <li><b>コンセプト・空間デザイン</b>会場に合わせて、ステージ、チルエリア、アートゾーンを設計します。</li>
+        <li><b>照明・レーザー・LED</b>デザインから設置、オペレートまで自社チームが行います。</li>
+        <li><b>制作・運営</b>企画、スケジュール、搬入、本番の進行、搬出まで。</li>
+        <li><b>映像・コンテンツ</b>AIビジュアル、ティザー、アフタームービーを映像チームが制作します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="installations">
+  <div class="wrap">
+    <div class="label reveal">アートインスタレーション</div>
+    <h2 class="reveal two-line"><span class="nw">空間を、</span><br><em class="nw">光に変える。</em></h2>
+    <p class="lead reveal">フェスティバル、会場、ブランドのための光の彫刻、プロジェクションマッピング、インタラクティブ作品。Artemがメンバーとして参加する、光・音・コードの東京のコレクティブ「ENTROPY」とともに制作しています。</p>
+    <div class="shots" style="margin-top:48px">
+      <figure class="shot s-8 reveal"><img src="../img/art/cliff-projection.jpg" alt="夕暮れの海辺の崖を覆う緑とオレンジの光" loading="lazy"><figcaption><div class="t">光をまとう海の崖</div><div class="c">First Contact（千葉）、2025年</div></figcaption></figure>
+      <figure class="shot s-4 reveal"><img src="../img/art/projection-dancers.jpg" alt="光の点で描かれた2人のバレエダンサーの投影" loading="lazy"><figcaption><div class="t">投影されたダンサー</div><div class="c">Planetfall（東京）、2026年</div></figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot reveal" data-loop="../img/art/led-tube-sculpture.mp4"><img src="../img/art/led-tube-sculpture.jpg" alt="青いスモークの中に吊られたLEDチューブの彫刻" loading="lazy"><figcaption><div class="t">LEDチューブの彫刻</div><div class="c">光とスモーク</div></figcaption></figure>
+      <figure class="shot reveal"><img src="../img/art/led-ring.jpg" alt="DJの背後で光る大きなLEDリング" loading="lazy"><figcaption><div class="t">LEDリング</div><div class="c">Planetfall メインステージ、2026年</div></figcaption></figure>
+      <figure class="shot reveal" data-loop="../img/art/neon-haze.mp4"><img src="../img/art/neon-haze.jpg" alt="マゼンタ色のLEDチューブに囲まれたバイク" loading="lazy"><figcaption><div class="t">ネオンとスモークのセット</div><div class="c">CKB Preparty、2026年</div></figcaption></figure>
+      <figure class="shot reveal" data-loop="../img/art/point-cloud.mp4"><img src="../img/art/point-cloud.jpg" alt="リアルタイムの3D点群を操作するスマートフォン" loading="lazy"><figcaption><div class="t">点群アプリ</div><div class="c">スマートフォンで操作するインタラクティブ作品</div></figcaption></figure>
+    </div>
+    <p class="note reveal">Planetfall、Forest Colonyの写真：Walker</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="label reveal">代表紹介</div>
+      <h2 class="reveal two-line">Artem Skiy<br><em>代表・<span class="nw">クリエイティブ</span><wbr><span class="nw">ディレクター</span></em></h2>
+      <div class="facts reveal">
+        <div class="fact"><div class="k">拠点</div><div class="v">東京</div></div>
+        <div class="fact"><div class="k">役割</div><div class="v">クリエイティブディレクター · 映像監督 · AI／VFXアーティスト、スーパーバイザー</div></div>
+        <div class="fact"><div class="k">経歴</div><div class="v">CMディレクターおよびVFXで15年</div></div>
+        <div class="fact"><div class="k">対応言語</div><div class="v">英語 · ロシア語 · 日本語</div></div>
+      </div>
+    </div>
+    <div class="bio reveal">
+      <p>SLASHを率いるのは、東京を拠点に活動するロシア系カナダ人ディレクター、Artem Skiy。長編映画のVFXから演出の道に進みました。</p>
+      <p>長編映画のVFXに長年携わったのちCMの世界へ移り、世界的なブランドの作品を数多く手がけてきました。CGI、AI生成映像、印象的な撮影を組み合わせた、現代的でありながら映画的な作風で知られています。</p>
+      <p>現在はAIツールを制作の中心に据えています。AIの出力を導き、磨き上げ、どのプロジェクトにも明確で一貫したビジュアルを与えること。それはAI映像制作の大きな課題のひとつです。その成果は、短編映画『Useless』とBavariaのキャンペーンでご覧いただけます。</p>
+      <p>映像以外では、フェスティバル「INTERGALACTIC」を主催し、コレクティブ「ENTROPY」とともにライトインスタレーションを制作しています。</p>
+      <p>撮影現場の規律、VFXの精度、そしてAIの可能性。そのすべてをひとつにしたのがSLASHです。</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="label reveal" style="margin-top:110px">これまでにご一緒したブランド</div>
+    <div class="clients reveal">
+      <span>Amazon</span><span>Mercedes-Benz</span><span>Range Rover</span><span>Nissan</span><span>Infiniti</span><span>Subaru</span><span>Suzuki</span><span>UD Trucks</span><span>Visa</span><span>Google Fitbit</span><span>G-SHOCK / CASIO</span><span>Shiseido</span><span>Gatsby</span><span>Chivas Regal</span><span>Diesel</span><span>Jägermeister</span><span>Canada Goose</span><span>Urban Decay</span><span>Yamaha</span><span>YONEX</span><span>BEAMS</span><span>Jimmy Choo</span><span>Gymshark</span><span>Nippon Steel</span><span>Bavaria</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label reveal">お問い合わせ</div>
+    <h2 class="reveal">不可能を、<br><em>かたちに。</em></h2>
+    <div class="contact-grid reveal">
+      <div><div class="k">メール</div><a href="mailto:artem@slash.productions">artem@slash.productions</a></div>
+      <div><div class="k">電話</div><a href="tel:+818088830947">080-8883-0947</a></div>
+      <div><div class="k">スタジオ</div><div class="v">東京（世界各地の案件に対応）</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>© <span id="yr"></span> SLASH. AI映像、イベント、ライトアート</div>
+  <div><a href="https://vimeo.com/superartem" target="_blank" rel="noopener">Vimeo</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/artem.skiy/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://superartem.com" target="_blank" rel="noopener">superartem.com</a></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="動画プレーヤー">
+  <button class="x" id="lbx">閉じる ✕</button>
+  <div class="frame" id="lbf"></div>
+  <div class="cap-t" id="lbt"></div>
+</div>
+
+<dialog class="gal" id="gal" aria-labelledby="gal-t">
+  <div class="gal-top"><div><h3 id="gal-t"></h3><p id="gal-c"></p></div><button type="button" id="gal-x" aria-label="ギャラリーを閉じる" autofocus>✕</button></div>
+  <div class="gal-strip" id="gal-s"></div>
+  <div class="gal-bot"><div id="gal-by"></div><div class="gal-nav"><button type="button" id="gal-p" aria-label="前の写真">←</button><span id="gal-n" aria-live="polite"></span><button type="button" id="gal-f" aria-label="次の写真">→</button></div></div>
+</dialog>
+
+<script>
+// [id, title, client/line, category, featured-size or null, isAI]
+const WORK = [
+  [1247955620,"Useless","短編映画","film","f-xl",true],
+  [1234933717,"Bavaria — ビール何か飲んでる場合だ","CM · Bavaria","commercial","f-h",true],
+  [1168428761,"Suzuki Marine — Teaser 3","CM · Suzuki Marine","commercial","f-h",true],
+  [1056968204,"Suzuki — Dawn of a New Era","CM · Suzuki","commercial","f-h",true],
+  [1216322891,"Amazon Flex 2026","TVCM · Amazon","commercial","f-h",false],
+  [1227224345,"Range Rover × Kammui","CM · Range Rover","commercial","f-s",false],
+  [908981135,"G-SHOCK — Forged Carbon","CM · CASIO","commercial","f-s",false],
+  [1206921835,"PROXY","短編 · ドキュメンタリー × AI","film","f-s",true],
+  [1137982611,"Amazon Flex 2025","CM · Amazon","commercial",null,false],
+  [960883863,"Anest Iwata — No Theory","CM · Anest Iwata","commercial",null,false],
+  [948240795,"THK (director's cut)","CM · THK","commercial",null,false],
+  [944456244,"Nippon Steel Engineering — DX","CM · Nippon Steel","commercial",null,false],
+  [923262892,"Nippon Steel Engineering — Wind","CM · Nippon Steel","commercial",null,false],
+  [832490248,"Chivas Regal feat. 池田エライザ","CM · Chivas","commercial",null,false],
+  [810062492,"Diesel — Wireless Speaker","CM · Diesel","commercial",null,false],
+  [785706185,"Infiniti QX55 — Piano Key Lights","CM · Infiniti","commercial",null,false],
+  [784964385,"Shiseido × MIKITYPE","CM · Shiseido","commercial",null,false],
+  [772919506,"Jägermeister — Night Embassy","CM · Jägermeister","commercial",null,false],
+  [684545619,"Diesel — True Wireless Earbuds","CM · Diesel","commercial",null,false],
+  [672248625,"Fitbit Sense — Smart","CM · Fitbit","commercial",null,false],
+  [572366997,"Yamaha","CM · Yamaha","commercial",null,false],
+  [502422092,"Urban Decay × G.E.M.","CM · Urban Decay","commercial",null,false],
+  [431512731,"Shiseido — Sublimic","CM · Shiseido","commercial",null,false],
+  [392855393,"YONEX — EZONE GT","CM · YONEX","commercial",null,false],
+  [391386289,"Jimmy Choo — Valentine's","CM · Jimmy Choo","commercial",null,false],
+  [378109821,"Gymshark — Hypersport","CM · Gymshark","commercial",null,false],
+  [343581746,"Canada Goose — Lofted Wool","CM · Canada Goose","commercial",null,false],
+  [373823691,"UD Trucks","CM · UD Trucks","commercial",null,false],
+  [715423140,"KOOOLA — Virtual Concert","バーチャルプロダクション","film",null,false],
+  [697596471,"HANAMI","映像作品","film",null,false],
+  [649379012,"Maïa Barouh — HAFU","ミュージックビデオ","film",null,false],
+  [561689889,"FAKY — Take My Hand","ミュージックビデオ","film",null,false],
+  [490333218,"Leah Dou — CATS","ミュージックビデオ","film",null,false],
+  [315387713,"The Yellow Monkey — I Don't Know","ミュージックビデオ","film",null,false],
+  [314168175,"Onitsuka Tiger — Memories of Kobe","映像作品 · Hype DC","film",null,false],
+];
+
+const featEl = document.getElementById('featured'), archEl = document.getElementById('archive');
+function tile(w){
+  const [id,t,c,cat,size,ai] = w;
+  const d = document.createElement('div');
+  d.className = 'tile reveal ' + (size||'');
+  d.dataset.vid = id; d.dataset.title = t; d.dataset.cat = cat; d.dataset.ai = ai ? '1':'0';
+  d.innerHTML = `<img alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <div class="play"></div>
+    <div class="meta"><div><div class="t">${t}</div><div class="c">${c}</div></div>${ai?'<span class="tag ai">AI</span>':''}</div>`;
+  return d;
+}
+WORK.forEach(w => (w[4] ? featEl : archEl).appendChild(tile(w)));
+
+// thumbnails from Vimeo oEmbed (CORS-enabled)
+const thumbCache = {}, DUR = {};
+// local posters where the Vimeo thumbnail has big on-screen text that fights the tile title
+const POSTER = {};
+// thumbnails with baked-in letterbox / pillarbox bars get zoomed to fill the tile
+const ZOOM = {572366997: 1.34, 1227224345: 1.3, 948240795: 1.18, 391386289: 1.12, 649379012: 1.3, 697596471: 1.45, 1137982611: 1.08, 960883863: 1.36, 923262892: 1.26};
+async function thumb(id, width=1280){
+  try{
+    const r = await fetch(`https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/${id}&width=${width}`);
+    const j = await r.json();
+    if(j.duration) DUR[id] = j.duration;
+    return j.thumbnail_url ? j.thumbnail_url.replace(/_\d+x\d+/, '_'+width) : null;
+  }catch(e){ return null; }
+}
+document.querySelectorAll('.tile').forEach(async el => {
+  const big = el.classList.contains('f-xl') || el.classList.contains('f-l');
+  const img = el.querySelector('img');
+  if (ZOOM[el.dataset.vid]) img.style.setProperty('--z', ZOOM[el.dataset.vid]);
+  if (POSTER[el.dataset.vid]) { img.src = POSTER[el.dataset.vid]; thumb(el.dataset.vid); return; }
+  const u = await thumb(el.dataset.vid, big ? 1920 : 960);
+  img.onerror = () => { img.onerror = null; img.src = `https://vumbnail.com/${el.dataset.vid}.jpg`; };
+  img.src = u || `https://vumbnail.com/${el.dataset.vid}.jpg`;
+});
+// hover preview: each tile preloads a muted, paused Vimeo player as it scrolls into view,
+// already cued to its start point, so hovering only has to send "play".
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const players = new Map(); // contentWindow -> state
+  const send = (st, method, value) => st.fr.contentWindow.postMessage(JSON.stringify(value === undefined ? {method} : {method, value}), 'https://player.vimeo.com');
+  window.addEventListener('message', e => {
+    if (e.origin !== 'https://player.vimeo.com') return;
+    const st = players.get(e.source); if (!st) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    if (d.event === 'ready') {
+      st.ready = true;
+      send(st, 'addEventListener', 'playing');
+      send(st, 'setVolume', 0);
+      const d = DUR[st.id] || 0; if (d > 20) send(st, 'setCurrentTime', Math.round(Math.min(d * 0.2, 40)));
+      send(st, 'play'); // brief silent play to buffer the first frames, paused again below
+    } else if (d.event === 'playing') {
+      if (st.hover) st.fr.classList.add('on');
+      else if (!st.primed) send(st, 'pause');
+      st.primed = true;
+    }
+  });
+  const prep = el => {
+    if (el._pv) return el._pv;
+    const id = el.dataset.vid;
+    const fr = document.createElement('iframe');
+    fr.className = 'pv'; fr.allow = 'autoplay; fullscreen'; fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+    const size = () => { const w = el.clientWidth, h = el.clientHeight; let fw = w, fh = w * 9 / 16; if (fh < h) { fh = h; fw = h * 16 / 9; }
+      fr.style.width = Math.ceil(fw + 2) + 'px'; fr.style.height = Math.ceil(fh + 2) + 'px'; };
+    size();
+    fr.src = `https://player.vimeo.com/video/${id}?api=1&autoplay=0&muted=1&loop=1&controls=0&autopause=0&title=0&byline=0&portrait=0&dnt=1&quality=540p&playsinline=1`;
+    el.appendChild(fr);
+    const st = { fr, size, id, ready: false, hover: false };
+    players.set(fr.contentWindow, st);
+    return (el._pv = st);
+  };
+  const io = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { prep(en.target); io.unobserve(en.target); } }), { rootMargin: '400px 0px' });
+  document.querySelectorAll('.tile').forEach(el => {
+    io.observe(el);
+    el.addEventListener('mouseenter', () => { const st = prep(el); st.hover = true; st.size(); if (st.ready) send(st, 'play'); });
+    el.addEventListener('mouseleave', () => { const st = el._pv; if (!st) return; st.hover = false; st.fr.classList.remove('on'); if (st.ready) send(st, 'pause'); });
+  });
+}
+// nav gets a solid bar once the page scrolls, so text never runs under it
+const navEl = document.querySelector('nav');
+const navSolid = () => navEl.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', navSolid, {passive:true}); navSolid();
+// the language switch keeps the reader in the section they are looking at
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  const here = [...document.querySelectorAll('main section[id]')].filter(s => s.getBoundingClientRect().top < innerHeight/2).pop();
+  a.hash = here ? here.id : '';
+}));
+// hero slideshow
+// Chivas and Amazon Flex use clean frames grabbed from the films (no logos or supers); the rest use their Vimeo posters
+const HERO = [[1247955620,'Useless — 短編映画'],[1234933717,'Bavaria — CM'],[832490248,'Chivas Regal — CM'],[1216322891,'Amazon Flex 2026 — TVCM','../img/hero-amazon.jpg'],[572366997,'Yamaha — CM']];
+const hm = document.getElementById('heroMedia'), hc = document.getElementById('heroCap'), hct = document.getElementById('heroCapT');
+const himgs = HERO.map(([id, , local], i) => { const im = document.createElement('img'); im.alt=''; if (ZOOM[id]) im.style.setProperty('--z', ZOOM[id]); hm.appendChild(im);
+  if (local) im.src = local; else thumb(id, 1920).then(u => { im.src = u || `https://vumbnail.com/${id}.jpg`; }); return im; });
+let hi = 0;
+function showHero(i){ hi = i; himgs.forEach((im,k)=>im.classList.toggle('on', k===i)); hct.textContent = HERO[i][1]; hc.dataset.vid = HERO[i][0]; hc.dataset.title = HERO[i][1]; }
+himgs[0].addEventListener('load', () => showHero(0), {once:true});
+hct.textContent = HERO[0][1]; hc.dataset.vid = HERO[0][0]; hc.dataset.title = HERO[0][1];
+setInterval(() => { if(!document.hidden && !lb.classList.contains('open') && !document.getElementById('gal').open) showHero((hi+1) % HERO.length); }, 5500);
+
+// filters
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x===b));
+  const f = b.dataset.f;
+  document.querySelectorAll('#work .tile').forEach(el => {
+    const show = f==='all' || (f==='ai' ? el.dataset.ai==='1' : el.dataset.cat===f);
+    el.style.display = show ? '' : 'none';
+  });
+});
+
+// lightbox
+const lb = document.getElementById('lb'), lbf = document.getElementById('lbf'), lbt = document.getElementById('lbt');
+function openVid(id, title){
+  lbf.innerHTML = `<iframe src="https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&color=ff3b1f" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  lbt.textContent = title || ''; lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeVid(){ lb.classList.remove('open'); lbf.innerHTML=''; document.body.style.overflow=''; }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-vid]'); if(t){ e.preventDefault(); openVid(t.dataset.vid, t.dataset.title); }
+});
+document.getElementById('lbx').onclick = closeVid;
+lb.addEventListener('click', e => { if(e.target===lb) closeVid(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeVid(); });
+
+// short silent loops in the installations grid: hover or focus on desktop, tap on touch. Some of them strobe, so nothing autoplays.
+document.querySelectorAll('.shot[data-loop]').forEach(el => {
+  const v = document.createElement('video');
+  v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.src = el.dataset.loop;
+  v.setAttribute('aria-hidden', 'true');
+  el.querySelector('img').after(v);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'shot-btn'; b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', 'クリップを再生：' + el.querySelector('.t').textContent);
+  el.appendChild(b);
+  const set = on => { b.setAttribute('aria-pressed', on); if (on) v.play().catch(() => {}); else { v.pause(); el.classList.remove('playing'); } };
+  v.addEventListener('playing', () => el.classList.add('playing'));
+  b.addEventListener('click', () => set(v.paused));
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    el.addEventListener('mouseenter', () => set(true));
+    el.addEventListener('mouseleave', () => set(false));
+  }
+});
+
+// event galleries: photos live in img/events/<key>/01.jpg, 02.jpg ... as [width/height, description]
+const GALLERIES = {
+  "planetfall": {by:"写真：Walker", photos:[
+    [0.666,"観客とメインステージの上を走る青いレーザー"],
+    [0.666,"光るパビリオンの上にレーザーで描かれたINTERGALACTICのロゴ"],
+    [0.666,"ダンスフロアで笑う来場者"],
+    [0.663,"レーザーのロゴの下でポーズをとる、猫耳帽子の来場者"],
+    [0.666,"青い光とスモークに包まれたメインステージのDJ"],
+    [0.666,"ピンクのネオンサインの下、ゲーム画面が映る古いテレビ"],
+    [0.666,"UVライトで光る衣装の2人のダンサー"],
+    [1.400,"夜の森に光る木造のメインステージ"],
+    [0.666,"レーザーを見つめる花柄シャツの来場者"],
+    [1.501,"光るLEDリングの前のDJ"],
+    [0.906,"観客の上で交差する緑のレーザー"],
+    [0.666,"キャンドルの灯りの中、DJブースのそばにいる友人たち"],
+    [1.501,"光の点で投影されたINTERGALACTICのロゴ"],
+    [0.666,"赤い光の中、毛布にくるまって休む来場者"],
+    [0.666,"ダンスフロアでほほえむ来場者"],
+    [0.666,"青いステージを背に、焚き火のドラム缶を囲む人たち"],
+    [0.666,"霧と長い影が落ちる会場の小道"],
+    [1.501,"昼間、屋外で踊る観客"],
+    [0.666,"朝、外でくつろぐ来場者"],
+    [1.501,"朝のパビリオンと、焚き火から立ちのぼる煙"],
+  ]},
+  "the-station": {by:"", photos:[
+    [0.800,"扇状に広がる緑のレーザーの下、LEDバーに挟まれたDJ"],
+    [0.666,"青い光のリングの前に浮かぶ観客のシルエット"],
+    [1.501,"赤い光の中、満員のフロアに向けてプレイするDJ"],
+    [0.666,"白いレーザーの下のDJ（モノクロ）"],
+    [1.501,"DJのシルエットと、部屋を横切る緑のレーザー"],
+    [1.501,"LEDバーを背に、デッキの前で笑うDJ"],
+    [1.333,"DJブースのすぐ前で踊る観客"],
+    [1.500,"赤い光の中、デッキに手を伸ばすDJ"],
+    [1.501,"紫の光に照らされた観客の後ろ姿"],
+    [1.333,"観客の真ん中で肩車されて踊る人たち"],
+    [1.501,"マゼンタ色の光の中、手の動きがぶれたDJ"],
+    [1.501,"扇状の青いレーザーに向けて掲げられた手とスマートフォン"],
+  ]},
+  "forest-colony": {by:"写真：Walker", photos:[
+    [0.750,"DJブースの上で交差する赤と青のレーザー"],
+    [0.750,"光る塔の前に立つ、黄色いジャケットの来場者2人"],
+    [0.750,"頭上を覆う青いレーザーの下のDJ"],
+    [0.750,"赤い光の中で笑うDJ"],
+    [0.750,"ステージと観客の上に広がる赤いレーザー"],
+    [0.750,"青い光の中、ディジュリドゥとサンプラーによるライブ"],
+    [0.750,"笑いながら踊るサングラスの来場者"],
+    [0.750,"木々に描かれた抽象的な赤いレーザー"],
+    [0.750,"植物と光るオブジェに囲まれたDJ"],
+    [0.750,"青い光の中で笑う来場者"],
+    [0.750,"DJの上を走る黄色いレーザー"],
+    [0.750,"赤い光を背に両手を上げるシルエット"],
+  ]},
+  "first-contact": {by:"", photos:[
+    [0.800,"観客の頭上の山肌を横切る緑のレーザーの線"],
+    [1.498,"夜のビーチで、背の高いLEDチューブの間に立つ来場者"],
+    [0.800,"ビーチの岩の向こうに沈む夕日"],
+    [0.800,"ミラーボールの下、赤いテントに座るグループ"],
+    [0.800,"ダンスフロアの上に広がる紫と緑のレーザー"],
+    [0.667,"LEDチューブを背に腕を上げて踊る人"],
+    [0.800,"すみれ色の光の中のDJ"],
+    [0.667,"草の上にこぼれる色とりどりのレーザー光"],
+    [1.498,"緑の光の中、LEDチューブの間にいる来場者"],
+    [1.498,"赤いテントから海を眺める友人たち"],
+    [1.508,"夕暮れの海岸を歩く人たち"],
+    [1.501,"朝の海にかかる虹"],
+  ]},
+  "ckb-preparty": {by:"", photos:[
+    [0.750,"DJと観客の上を走るオレンジと緑のレーザー"],
+    [0.750,"扇状に広がる赤いレーザーの下の赤いスポーツカー"],
+    [1.333,"濡れたように光る床の上、マゼンタ色のLEDチューブに囲まれた赤い車"],
+    [0.750,"メインフロアに広がる赤と青の光"],
+    [0.750,"スモークの中、緑のLEDチューブに挟まれた車"],
+    [0.750,"並んだ車の上を走る白と青のレーザー"],
+    [0.750,"赤いスモークとLEDチューブの中の黒っぽい車"],
+    [1.333,"車体の下が赤く光る白い車とLEDインスタレーション"],
+    [0.750,"赤いレーザーが広がる青いメインフロア"],
+  ]},
+};
+const gal = document.getElementById('gal'), galS = document.getElementById('gal-s'), galN = document.getElementById('gal-n'),
+      galP = document.getElementById('gal-p'), galF = document.getElementById('gal-f');
+let gi = 0, gImgs = [];
+function galMark(i){
+  gi = i;
+  gImgs.forEach((im, k) => { im.classList.toggle('on', k===i); if (Math.abs(k-i) < 3 && !im.src) im.src = im.dataset.src; });
+  galN.textContent = `${i+1} / ${gImgs.length}`; galP.disabled = i===0; galF.disabled = i===gImgs.length-1;
+}
+function galGo(i, smooth = true){
+  const im = gImgs[i]; if (!im) return;
+  const calm = !smooth || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  galS.scrollTo({left: im.offsetLeft - galS.offsetLeft - (galS.clientWidth - im.offsetWidth)/2, behavior: calm ? 'instant' : 'smooth'});
+}
+function openGal(key, fig){
+  const g = GALLERIES[key];
+  document.getElementById('gal-t').textContent = fig.querySelector('.t').textContent;
+  document.getElementById('gal-c').textContent = fig.querySelector('.c').textContent;
+  document.getElementById('gal-by').textContent = g.by;
+  gImgs = g.photos.map(([r, alt], i) => {
+    const im = new Image(); im.alt = alt; im.style.setProperty('--r', r);
+    im.dataset.src = `../img/events/${key}/${String(i+1).padStart(2,'0')}.jpg`;
+    im.addEventListener('click', () => { if (i !== gi) galGo(i); });
+    return im;
+  });
+  galS.replaceChildren(...gImgs);
+  document.body.style.overflow = 'hidden';
+  gal.showModal(); galMark(0); galGo(0, false);
+  history.pushState({gal:1}, '');  // so the phone's back button closes the gallery
+}
+const closeGal = () => { if (history.state && history.state.gal) history.back(); else gal.close(); };
+addEventListener('popstate', () => { if (gal.open) gal.close(); });
+gal.addEventListener('cancel', e => { e.preventDefault(); closeGal(); });
+gal.addEventListener('close', () => { document.body.style.overflow = ''; galS.replaceChildren(); gImgs = []; if (history.state && history.state.gal) history.back(); });
+document.getElementById('gal-x').onclick = closeGal;
+galP.onclick = () => galGo(gi-1);
+galF.onclick = () => galGo(gi+1);
+gal.addEventListener('keydown', e => {
+  if (e.key==='ArrowLeft' || e.key==='ArrowRight') { e.preventDefault(); galGo(gi + (e.key==='ArrowRight' ? 1 : -1)); }
+});
+galS.addEventListener('scroll', () => {
+  const mid = galS.scrollLeft + galS.clientWidth/2;
+  let best = 0, bd = Infinity;
+  gImgs.forEach((im, k) => { const d = Math.abs(im.offsetLeft - galS.offsetLeft + im.offsetWidth/2 - mid); if (d < bd) { bd = d; best = k; } });
+  if (gImgs.length && best !== gi) galMark(best);
+}, {passive:true});
+addEventListener('resize', () => { if (gal.open) galGo(gi, false); });
+document.querySelectorAll('.shot[data-gallery]').forEach(fig => {
+  const key = fig.dataset.gallery, n = GALLERIES[key].photos.length;
+  const tag = document.createElement('span'); tag.className = 'n-ph'; tag.textContent = `写真${n}枚`; tag.setAttribute('aria-hidden', 'true');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'shot-btn shot-gal'; b.setAttribute('aria-haspopup', 'dialog');
+  b.setAttribute('aria-label', `ギャラリーを開く：${fig.querySelector('.t').textContent}、写真${n}枚`);
+  b.addEventListener('click', () => openGal(key, fig));
+  fig.append(tag, b);
+});
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -9,6 +9,10 @@
 <meta property="og:description" content="AI film production built on real filmmaking. Commercials, films and hybrid live-action + AI productions, led by creative director and AI / VFX supervisor Artem Skiy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://slash.show/">
+<link rel="canonical" href="https://slash.show/">
+<link rel="alternate" hreflang="en" href="https://slash.show/">
+<link rel="alternate" hreflang="ja" href="https://slash.show/ja/">
+<link rel="alternate" hreflang="x-default" href="https://slash.show/">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M40 8 L24 56' stroke='%23ff3b1f' stroke-width='8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +39,14 @@ nav.solid{background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backd
 nav ul{display:flex;gap:28px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 nav ul a{opacity:.85}
 nav ul a:hover{opacity:1}
-@media(max-width:760px){nav ul{gap:16px;font-size:11px}nav ul li.hide-m{display:none}}
+nav ul{align-items:center;white-space:nowrap}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:99px;overflow:hidden;letter-spacing:.06em;white-space:nowrap}
+.lang a{padding:6px 12px}
+.lang a[aria-current]{background:#fff;color:#000;opacity:1}
+/* phones: only the language you can switch to */
+@media(max-width:900px){nav ul{gap:18px}nav ul li.hide-m{display:none}}
+@media(max-width:760px){nav ul{gap:clamp(8px,3.2vw,16px);font-size:11px;letter-spacing:.06em}.lang a[aria-current]{display:none}.lang a{padding:8px 9px}}
+@media(max-width:360px){.logo{font-size:17px}nav ul,html:lang(ja) nav ul{gap:7px;font-size:10px;letter-spacing:0}.lang a{padding:8px 7px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
@@ -50,6 +61,7 @@ nav ul a:hover{opacity:1}
 .hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.15) 55%,rgba(10,10,10,0) 100%),linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,.55) 65%,rgba(10,10,10,.97) 100%)}
 @keyframes drift{to{transform:scale(1.12) translateX(-2%)}}
 .hero-inner{position:relative;z-index:2;padding:0 var(--pad) clamp(40px,8vh,90px)}
+@media(max-width:760px){.hero-inner{padding-top:150px}}
 .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
 .kicker span{color:var(--accent)}
 h1{font-weight:500;font-size:clamp(42px,7vw,128px);line-height:1.06;letter-spacing:-.035em;max-width:none}
@@ -230,6 +242,24 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
 .gal-strip img.on{opacity:1;cursor:default}
 .gal-nav{display:flex;align-items:center;gap:12px}
 .gal-nav span{min-width:56px;text-align:center;font-variant-numeric:tabular-nums;color:#fff}
+
+/* Japanese page: upright mincho for accents, looser leading, no tight Latin tracking */
+:lang(ja){--sans:"Inter Tight","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+html:lang(ja) body{line-height:1.85;line-break:strict}
+html:lang(ja) :is(h1,h2,h3,.t,.c){word-break:auto-phrase}
+html:lang(ja) :is(h1,h2) em{font-style:normal;letter-spacing:0}
+html:lang(ja) h1{font-size:clamp(28px,7vw,120px);line-height:1.28;letter-spacing:-.01em}
+@media(max-width:520px){html:lang(ja) h1{font-size:9vw}}
+html:lang(ja) h2{font-size:clamp(28px,4.4vw,66px);line-height:1.35;letter-spacing:0;max-width:none}
+html:lang(ja) .about h2{font-size:clamp(26px,3vw,46px)}
+html:lang(ja) .contact .wrap{width:100%}
+html:lang(ja) .contact h2{font-size:clamp(38px,8vw,130px);line-height:1.2}
+html:lang(ja) :is(.hero-sub,.lead,.bio p,.pillar p,.cap p,.model p){letter-spacing:.02em}
+html:lang(ja) :is(.hero-sub,.lead){max-width:44em}
+html:lang(ja) .about .bio p:first-child{line-height:1.6}
+html:lang(ja) :is(.t,.c,h3){line-height:1.45}
+html:lang(ja) :is(nav ul,.kicker,.label,.model .k,.fact .k,.contact-grid .k){letter-spacing:.08em}
+html:lang(ja) .pillar .n{font-family:"Instrument Serif",serif}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-media img{transition:opacity .6s}.hero-media img.on{transform:scale(calc(var(--z,1) * 1.04))}}
 </style>
 </head>
@@ -245,6 +275,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-s
     <li class="hide-m"><a href="#capabilities">Capabilities</a></li>
     <li class="hide-m"><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="lang"><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="ja/" hreflang="ja" lang="ja">日本語</a></li>
   </ul>
 </nav>
 
@@ -562,6 +593,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
 const navEl = document.querySelector('nav');
 const navSolid = () => navEl.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', navSolid, {passive:true}); navSolid();
+// the language switch keeps the reader in the section they are looking at
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+  const here = [...document.querySelectorAll('main section[id]')].filter(s => s.getBoundingClientRect().top < innerHeight/2).pop();
+  a.hash = here ? here.id : '';
+}));
 // hero slideshow
 // Chivas and Amazon Flex use clean frames grabbed from the films (no logos or supers); the rest use their Vimeo posters
 const HERO = [[1247955620,'Useless — short film'],[1234933717,'Bavaria — commercial'],[832490248,'Chivas Regal — commercial'],[1216322891,'Amazon Flex 2026 — TVCM','img/hero-amazon.jpg'],[572366997,'Yamaha — commercial']];
