@@ -22,7 +22,7 @@ JA = [
      '<meta name="description" content="SLASHは、実写の映像制作と長編映画のVFXをルーツに持つ、東京のAI映像制作プロダクションです。CM、映画、実写とAIのハイブリッド制作に加え、イベント制作やライトインスタレーションも手がけます。">'),
     ('<meta property="og:title" content="SLASH — AI Film Production, Tokyo">', '<meta property="og:title" content="SLASH — AI映像制作プロダクション（東京）">\n<meta property="og:locale" content="ja_JP">'),
     ('content="AI film production built on real filmmaking. Commercials, films and hybrid live-action + AI productions, led by creative director and AI / VFX supervisor Artem Skiy."',
-     'content="本物の映像技術で、AI映像をつくる。クリエイティブディレクター兼AI／VFXスーパーバイザーのArtem Skiyが率い、CM、映画、実写とAIのハイブリッド制作を手がけます。"'),
+     'content="本物の映像技術で、AI映像をつくる。クリエイティブディレクター兼AI／VFXスーパーバイザーのアルテム・スキーが率い、CM、映画、実写とAIのハイブリッド制作を手がけます。"'),
     ('<meta property="og:url" content="https://slash.show/">', '<meta property="og:url" content="https://slash.show/ja/">'),
     ('<link rel="canonical" href="https://slash.show/">', '<link rel="canonical" href="https://slash.show/ja/">'),
     ('&family=Instrument+Serif:ital@0;1&display=swap', '&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;600;800&family=Shippori+Mincho:wght@400;500&display=swap'),
@@ -136,7 +136,7 @@ JA = [
     ('<div class="label reveal">Art installations</div>', '<div class="label reveal">アートインスタレーション</div>'),
     ('<span class="nw">We turn spaces</span><br><em class="nw">into light.</em>', '<span class="nw">空間を、</span><br><em class="nw">光に変える。</em>'),
     ('Light sculpture, projection mapping and interactive pieces for festivals, venues and brands. We make them with ENTROPY, the Tokyo collective of light, sound and code that Artem is a member of.',
-     'フェスティバル、会場、ブランドのための光の彫刻、プロジェクションマッピング、インタラクティブ作品。Artemがメンバーとして参加する、光・音・コードの東京のコレクティブ「ENTROPY」とともに制作しています。'),
+     'フェスティバル、会場、ブランドのための光の彫刻、プロジェクションマッピング、インタラクティブ作品。アルテム・スキーがメンバーとして参加する、光・音・コードの東京のコレクティブ「ENTROPY」とともに制作しています。'),
     ('alt="Green and orange light covering a sea cliff at dusk"', 'alt="夕暮れの海辺の崖を覆う緑とオレンジの光"'),
     ('<div class="t">Sea cliff in light</div><div class="c">First Contact, Chiba, 2025</div>', '<div class="t">光をまとう海の崖</div><div class="c">First Contact（千葉）、2025年</div>'),
     ('alt="Two projected ballet dancers made of points of light"', 'alt="光の点で描かれた2人のバレエダンサーの投影"'),
@@ -153,14 +153,14 @@ JA = [
 
     # about
     ('<div class="label reveal">About</div>', '<div class="label reveal">代表紹介</div>'),
-    ('Artem Skiy,<br><em>founder &amp; <span class="nw">creative director.</span></em>', 'Artem Skiy<br><em>代表・<span class="nw">クリエイティブ</span><wbr><span class="nw">ディレクター</span></em>'),
+    ('Artem Skiy,<br><em>founder &amp; <span class="nw">creative director.</span></em>', '<span class="nw">アルテム・スキー</span><br><em>代表・<span class="nw">クリエイティブ</span><wbr><span class="nw">ディレクター</span></em>'),
     ('>Based in</div><div class="v">Tokyo, Japan<', '>拠点</div><div class="v">東京<'),
     ('>Roles</div><div class="v">Creative director · Film director · AI&nbsp;/&nbsp;VFX artist &amp;&nbsp;supervisor<',
      '>役割</div><div class="v">クリエイティブディレクター · 映像監督 · AI／VFXアーティスト、スーパーバイザー<'),
     ('>Background</div><div class="v">15 years as a commercial director and in VFX<', '>経歴</div><div class="v">CMディレクターおよびVFXで15年<'),
     ('>Languages</div><div class="v">English · Russian · Japanese<', '>対応言語</div><div class="v">英語 · ロシア語 · 日本語<'),
     ('SLASH is led by Artem Skiy, a Russian-Canadian director based in Tokyo who came to directing from feature-film visual effects.',
-     'SLASHを率いるのは、東京を拠点に活動するロシア系カナダ人ディレクター、Artem Skiy。長編映画のVFXから演出の道に進みました。'),
+     'SLASHを率いるのは、東京を拠点に活動するロシア系カナダ人ディレクター、アルテム・スキー（Artem Skiy）。長編映画のVFXから演出の道に進みました。'),
     ('After years in VFX for feature films, Artem moved into commercials and built a portfolio with major international brands. He is known for combining CGI, AI-generated imagery and striking cinematography in work that feels modern but still cinematic.',
      '長編映画のVFXに長年携わったのちCMの世界へ移り、世界的なブランドの作品を数多く手がけてきました。CGI、AI生成映像、印象的な撮影を組み合わせた、現代的でありながら映画的な作風で知られています。'),
     ('Today he works with AI tools at the centre of production. He guides and shapes AI output so that every project has a clear, consistent visual identity, which is one of the key challenges in AI filmmaking. His short film <em>Useless</em> and his campaign for Bavaria show what that looks like on screen.',
@@ -279,7 +279,7 @@ REPEATED = [
 
 # names that stay in Latin letters on purpose
 KEEP = {'SLASH', 'EN', 'AI', 'CM', 'G-SHOCK', 'INTERGALACTIC', 'Planetfall', 'The Station', 'Forest Colony', 'First Contact',
-        'CKB Preparty', 'Artem Skiy', 'Useless', 'Vimeo', 'Instagram'}
+        'CKB Preparty', 'Useless', 'Vimeo', 'Instagram'}
 
 
 class Untranslated(HTMLParser):
